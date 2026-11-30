@@ -845,14 +845,16 @@ export namespace QuoteRetrieveResponse {
       date: number;
 
       /**
-       * Preço máximo no intervalo.
+       * Preço máximo no intervalo. Nulo nos índices da B3 com só o fechamento diário,
+       * como `IDIV`.
        */
-      high: number;
+      high: number | null;
 
       /**
-       * Preço mínimo no intervalo.
+       * Preço mínimo no intervalo. Nulo nos índices da B3 com só o fechamento diário,
+       * como `IDIV`.
        */
-      low: number;
+      low: number | null;
 
       /**
        * Preço de abertura no intervalo. Nulo quando a bolsa não publica a abertura, como
@@ -861,9 +863,10 @@ export namespace QuoteRetrieveResponse {
       open: number | null;
 
       /**
-       * Volume negociado no intervalo.
+       * Volume negociado no intervalo. Nulo nos índices da B3 com só o fechamento
+       * diário, como `IDIV`.
        */
-      volume: number;
+      volume: number | null;
 
       /**
        * Preço de fechamento original, sem ajuste. Vem com `includeRaw=true` em
