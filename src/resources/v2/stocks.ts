@@ -157,13 +157,20 @@ export class Stocks extends APIResource {
   }
 
   /**
-   * Receita, lucro, EBITDA, margens, dívida, caixa e fluxo de caixa livre de uma
-   * empresa, em um único objeto.
+   * Receita, lucro, EBITDA, margens, ROE, ROIC, dívida, caixa e fluxo de caixa livre
+   * de uma empresa, em um único objeto.
    *
    * Use para ver o resumo financeiro sem ler cada demonstração.
    *
    * O padrão `mode=current` traz os últimos 12 meses. `mode=history` traz a série
    * anual ou trimestral, conforme `period`, filtrada por `startDate` e `endDate`.
+   *
+   * `returnOnInvestedCapital` (ROIC) é o EBIT dos últimos 4 trimestres × (1 − 34%),
+   * dividido pelo capital investido: patrimônio líquido + dívida bruta − caixa e
+   * aplicações de curto prazo. Ele vem `null` para bancos e seguradoras, quando o
+   * capital investido é zero ou negativo, quando falta algum dado, ou, em
+   * `mode=current`, quando o último balanço tem mais de 16 meses. Um ROIC negativo
+   * indica prejuízo operacional.
    *
    * Para as linhas completas, use
    * [balanço patrimonial](https://brapi.dev/docs/acoes/balanco-patrimonial),
@@ -507,8 +514,8 @@ export class Stocks extends APIResource {
   }
 
   /**
-   * Múltiplos e indicadores por ação: P/L, P/VP, beta, dividend yield, lucro por
-   * ação, valor patrimonial por ação e market cap.
+   * Múltiplos e indicadores por ação: P/L, P/VP, EV/EBIT, EV/EBITDA, beta, dividend
+   * yield, lucro por ação, valor patrimonial por ação e market cap.
    *
    * Use para comparar empresas, montar screeners e acompanhar valuation.
    *
@@ -517,6 +524,12 @@ export class Stocks extends APIResource {
    *
    * Múltiplos que usam o preço mudam a cada pregão. Múltiplos que usam só o balanço
    * mudam quando a empresa publica um novo resultado.
+   *
+   * `enterpriseValue` é o valor de mercado + dívida bruta − caixa e aplicações de
+   * curto prazo. `enterpriseToEbit` (EV/EBIT) divide esse valor pelo EBIT dos
+   * últimos 4 trimestres. Ele vem `null` para bancos e seguradoras, quando o valor
+   * da firma ou o EBIT é zero ou negativo, quando falta algum dado, ou, em
+   * `mode=current`, quando o último balanço tem mais de 16 meses.
    *
    * @example
    * ```ts
