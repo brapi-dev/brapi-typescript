@@ -61,6 +61,16 @@ export class Stocks extends APIResource {
    * `freeCashFlow` soma o caixa operacional e o caixa de investimento. Ele é `null`
    * quando um dos dois falta.
    *
+   * `capitalExpenditures` (CAPEX) é o caixa pago na compra de imobilizado e
+   * intangível, com sinal negativo como na demonstração. Software e ativos de
+   * contrato de concessão entram; compra de empresas, aplicações financeiras,
+   * propriedades para investimento, ativos biológicos e venda de ativos não entram.
+   * A frota de locadoras fica no caixa operacional, fora do CAPEX. O valor vem das
+   * linhas de investimento da empresa. Ele é `null` quando nenhuma linha identifica
+   * a compra com segurança, quando a linha tem valor positivo, quando outra linha
+   * pode ter parte da compra (por exemplo, compra de campos de petróleo ou de ativos
+   * sem detalhe), e em BDRs.
+   *
    * `depreciationAndAmortization` só vem preenchido para BDRs com demonstrações da
    * SEC. Para empresas da CVM, use `depreciationAndAmortization` da
    * [DVA](https://brapi.dev/docs/acoes/valor-adicionado).
