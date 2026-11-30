@@ -528,6 +528,40 @@ export class Stocks extends APIResource {
   }
 
   /**
+   * Médias móveis (SMA e EMA), IFR (RSI) e MACD calculados sobre o fechamento
+   * ajustado de ações, FIIs, BDRs, ETFs e units. Uma linha por data.
+   *
+   * Use para gráficos, alertas e estratégias sem calcular os indicadores no seu
+   * código.
+   *
+   * `period` vale para `sma`, `ema` e `rsi`. O IFR usa a suavização de Wilder. O
+   * `macd` usa 12, 26 e 9 pontos.
+   *
+   * Os indicadores precisam de pontos anteriores para o primeiro valor. A API busca
+   * esses pontos antes da janela quando o plano permite. `meta.warmupBars` mostra
+   * quantos pontos foram usados. Sem pontos suficientes, as primeiras linhas trazem
+   * `null`.
+   *
+   * O plano define os valores aceitos em `range` e `interval` e o número de tickers,
+   * como no [histórico de preços](https://brapi.dev/docs/acoes/historico). O plano
+   * gratuito aceita 1 ticker e até 3 meses. PETR4, MGLU3, VALE3 e ITUB4 funcionam
+   * sem token.
+   *
+   * @example
+   * ```ts
+   * const response = await client.v2.stocks.technicalIndicators(
+   *   { symbols: 'PETR4' },
+   * );
+   * ```
+   */
+  technicalIndicators(
+    query: StockTechnicalIndicatorsParams,
+    options?: RequestOptions,
+  ): APIPromise<StockTechnicalIndicatorsResponse> {
+    return this._client.get('/api/v2/stocks/technical-indicators', { query, ...options });
+  }
+
+  /**
    * Demonstração do valor adicionado de empresas listadas: a riqueza que a empresa
    * gerou e como ela se divide entre pessoal, governo, credores e acionistas.
    *
@@ -2177,6 +2211,109 @@ export interface StockStatisticsResponse {
   took: number;
 }
 
+export interface StockTechnicalIndicatorsResponse {
+  /**
+   * Data e hora da requisição em ISO 8601.
+   */
+  requestedAt: string;
+
+  results: Array<StockTechnicalIndicatorsResponse.Result>;
+
+  /**
+   * Tempo de processamento, em milissegundos.
+   */
+  took: number;
+}
+
+export namespace StockTechnicalIndicatorsResponse {
+  export interface Result {
+    changed: boolean;
+
+    data: Result.Data;
+
+    meta: Result.Meta;
+
+    requestedSymbol: string;
+
+    symbol: string;
+  }
+
+  export namespace Result {
+    export interface Data {
+      indicators: Array<'sma' | 'ema' | 'rsi' | 'macd'>;
+
+      period: number;
+
+      usedInterval: '1d' | '1wk' | '1mo';
+
+      usedRange: string;
+
+      values: Array<Data.Value>;
+    }
+
+    export namespace Data {
+      export interface Value {
+        /**
+         * Fechamento usado no cálculo. É o fechamento ajustado quando ele existe.
+         */
+        close: number;
+
+        /**
+         * Data do ponto em Unix timestamp, em segundos.
+         */
+        date: number;
+
+        /**
+         * Média móvel exponencial de `period` pontos.
+         */
+        ema?: number | null;
+
+        /**
+         * MACD(12, 26, 9): linha MACD, linha de sinal e histograma.
+         */
+        macd?: Value.Macd;
+
+        /**
+         * IFR (RSI) de `period` pontos, com suavização de Wilder.
+         */
+        rsi?: number | null;
+
+        /**
+         * Média móvel simples de `period` pontos.
+         */
+        sma?: number | null;
+      }
+
+      export namespace Value {
+        /**
+         * MACD(12, 26, 9): linha MACD, linha de sinal e histograma.
+         */
+        export interface Macd {
+          histogram: number | null;
+
+          macd: number | null;
+
+          signal: number | null;
+        }
+      }
+    }
+
+    export interface Meta {
+      /**
+       * Pontos necessários para o primeiro valor de todos os indicadores pedidos. Quando
+       * `warmupBars` é menor, as primeiras linhas trazem `null`.
+       */
+      requiredWarmupBars: number;
+
+      /**
+       * Pontos anteriores à janela usados para aquecer o cálculo. Eles não entram em
+       * `values`.
+       */
+      warmupBars: number;
+    }
+  }
+}
+
 export interface StockValueAddedResponse {
   /**
    * Data e hora da requisição em ISO 8601.
@@ -2997,6 +3134,41 @@ export interface StockStatisticsParams {
   startDate?: string;
 }
 
+export interface StockTechnicalIndicatorsParams {
+  /**
+   * Tickers separados por vírgula. Ex.: PETR4,VALE3. O número máximo de tickers por
+   * chamada depende do plano.
+   */
+  symbols: string;
+
+  /**
+   * Indicadores separados por vírgula: `sma`, `ema`, `rsi` e `macd`. Padrão: todos.
+   */
+  indicators?: string;
+
+  /**
+   * Intervalo entre os pontos. Padrão: 1d.
+   */
+  interval?: '1d' | '1wk' | '1mo';
+
+  /**
+   * Número de pontos de `sma`, `ema` e `rsi`. O `macd` usa sempre 12, 26 e 9.
+   * Padrão: 14.
+   */
+  period?: number;
+
+  /**
+   * Janela das linhas retornadas. O plano define os valores aceitos, como no
+   * histórico de preços. Padrão: 3mo.
+   */
+  range?: '1d' | '2d' | '5d' | '7d' | '1mo' | '3mo' | '6mo' | '1y' | '2y' | '5y' | '10y' | 'ytd' | 'max';
+
+  /**
+   * Ordem das linhas por data.
+   */
+  sortOrder?: 'asc' | 'desc';
+}
+
 export interface StockValueAddedParams {
   /**
    * Tickers separados por vírgula. Ex.: PETR4,VALE3. `requestedSymbol` identifica o
@@ -3037,6 +3209,7 @@ export declare namespace Stocks {
     type StockScreenerResponse as StockScreenerResponse,
     type StockShareholdersResponse as StockShareholdersResponse,
     type StockStatisticsResponse as StockStatisticsResponse,
+    type StockTechnicalIndicatorsResponse as StockTechnicalIndicatorsResponse,
     type StockValueAddedResponse as StockValueAddedResponse,
     type StockBalanceSheetParams as StockBalanceSheetParams,
     type StockCashFlowParams as StockCashFlowParams,
@@ -3052,6 +3225,7 @@ export declare namespace Stocks {
     type StockScreenerParams as StockScreenerParams,
     type StockShareholdersParams as StockShareholdersParams,
     type StockStatisticsParams as StockStatisticsParams,
+    type StockTechnicalIndicatorsParams as StockTechnicalIndicatorsParams,
     type StockValueAddedParams as StockValueAddedParams,
   };
 }
