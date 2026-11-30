@@ -8,6 +8,20 @@
   "type": "commonjs",
   "repository": "github:brapi-dev/brapi-typescript",
   "license": "Apache-2.0",
+  "keywords": [
+    "brapi",
+    "brazil",
+    "b3",
+    "bovespa",
+    "stock-market",
+    "stocks",
+    "financial-data",
+    "market-data",
+    "dividends",
+    "fiis",
+    "api",
+    "sdk"
+  ],
   "packageManager": "yarn@1.22.22",
   "files": [
     "**/*"
