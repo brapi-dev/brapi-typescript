@@ -15,7 +15,7 @@ export class PrimeRate extends APIResource {
    * `DD/MM/YYYY`. A meta só muda nas reuniões do Copom, então a série repete o mesmo
    * valor entre uma reunião e outra.
    *
-   * Planos Startup e Pro.
+   * Planos Startup, Pro e Business.
    *
    * @example
    * ```ts
@@ -33,7 +33,8 @@ export class PrimeRate extends APIResource {
    * Lista os países que o endpoint da Selic aceita. Hoje só `brazil`.
    *
    * Endpoint descontinuado. Use as
-   * [séries macroeconômicas](https://brapi.dev/docs/macro). Planos Startup e Pro.
+   * [séries macroeconômicas](https://brapi.dev/docs/macro). Planos Startup, Pro e
+   * Business.
    *
    * @example
    * ```ts

@@ -22,7 +22,7 @@ export class Currency extends APIResource {
    *
    * Veja os pares em [listar pares](https://brapi.dev/docs/moedas/available) e a
    * série diária em [histórico de câmbio](https://brapi.dev/docs/moedas/historico).
-   * Planos Startup e Pro.
+   * Planos Startup, Pro e Business.
    *
    * @example
    * ```ts
@@ -44,7 +44,7 @@ export class Currency extends APIResource {
    *
    * Há três tipos de par:
    *
-   * - Direto, como `USD-BRL`: planos Startup e Pro.
+   * - Direto, como `USD-BRL`: planos Startup, Pro e Business.
    * - Inverso, como `BRL-USD`: calculado como `1 / USD-BRL`. Só no plano Pro.
    * - Cruzado, como `EUR-USD`: calculado como `EUR-BRL / USD-BRL` nas datas em que
    *   as duas séries têm valor. Só no plano Pro.
@@ -77,7 +77,7 @@ export class Currency extends APIResource {
    *
    * Use para montar seletores de moeda e validar pares antes da chamada.
    *
-   * Filtre com `search`. Planos Startup e Pro.
+   * Filtre com `search`. Planos Startup, Pro e Business.
    *
    * @example
    * ```ts
