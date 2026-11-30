@@ -106,6 +106,13 @@ export {
   type MacroListAvailableParams,
 } from './macro';
 export {
+  Market,
+  type MarketCalendarResponse,
+  type MarketStatusResponse,
+  type MarketCalendarParams,
+  type MarketStatusParams,
+} from './market';
+export {
   News,
   type NewsStory,
   type NewsRetrieveResponse,
@@ -159,6 +166,7 @@ export {
   type StockScreenerResponse,
   type StockShareholdersResponse,
   type StockStatisticsResponse,
+  type StockTechnicalIndicatorsResponse,
   type StockValueAddedResponse,
   type StockBalanceSheetParams,
   type StockCashFlowParams,
@@ -174,6 +182,7 @@ export {
   type StockScreenerParams,
   type StockShareholdersParams,
   type StockStatisticsParams,
+  type StockTechnicalIndicatorsParams,
   type StockValueAddedParams,
 } from './stocks';
 export {
