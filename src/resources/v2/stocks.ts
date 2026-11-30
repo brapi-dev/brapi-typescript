@@ -27,6 +27,12 @@ export class Stocks extends APIResource {
    * controladora. Empresas sem controladas entregam só o individual. Cada período
    * usa o consolidado quando ele existe.
    *
+   * `filingDate` é o dia em que a empresa entregou pela primeira vez as
+   * demonstrações do período à CVM (ou à SEC, para BDRs). Use essa data, e não
+   * `endDate`, para saber quando o dado ficou público. Os valores podem vir de uma
+   * reapresentação posterior. Vem `null` quando a data não é conhecida, por exemplo
+   * em ETFs e em períodos antes de 2011.
+   *
    * @example
    * ```ts
    * const response = await client.v2.stocks.balanceSheet({
@@ -56,7 +62,8 @@ export class Stocks extends APIResource {
    * quando um dos dois falta.
    *
    * `depreciationAndAmortization` só vem preenchido para BDRs com demonstrações da
-   * SEC. Para empresas da CVM, a depreciação está na DVA.
+   * SEC. Para empresas da CVM, use `depreciationAndAmortization` da
+   * [DVA](https://brapi.dev/docs/acoes/valor-adicionado).
    *
    * `consolidationType` informa a base de cada período: `consolidated` para o
    * demonstrativo consolidado ou `individual` para o demonstrativo só da
@@ -66,6 +73,12 @@ export class Stocks extends APIResource {
    * do mesmo ano. Sem relatório anual, a base é a que tem o trimestre mais recente.
    * Em empate, a consolidada vale. Lacunas não são preenchidas com a outra base. Um
    * período sem os dados necessários para o cálculo retorna `null`.
+   *
+   * `filingDate` é o dia em que a empresa entregou pela primeira vez as
+   * demonstrações do período à CVM (ou à SEC, para BDRs). Use essa data, e não
+   * `endDate`, para saber quando o dado ficou público. Os valores podem vir de uma
+   * reapresentação posterior. Vem `null` quando a data não é conhecida, por exemplo
+   * em ETFs e em períodos antes de 2011.
    *
    * @example
    * ```ts
@@ -251,6 +264,10 @@ export class Stocks extends APIResource {
    * Cada trimestre traz o valor do trimestre isolado, sem somar os trimestres
    * anteriores do ano.
    *
+   * `financialExpenses` traz as despesas financeiras, com os juros da dívida, e
+   * `financialResult` o resultado financeiro líquido. `interestExpense` só vem
+   * preenchido para BDRs com demonstrações da SEC.
+   *
    * Em ETFs, `netIncome` é o resultado do fundo, `sellingGeneralAdministrative` são
    * as taxas e despesas do fundo e `totalRevenue` é o resultado da carteira antes
    * delas. Um período só aparece quando o resultado de cada mês confere com a
@@ -264,6 +281,12 @@ export class Stocks extends APIResource {
    * do mesmo ano. Sem relatório anual, a base é a que tem o trimestre mais recente.
    * Em empate, a consolidada vale. Lacunas não são preenchidas com a outra base. Um
    * período sem os dados necessários para o cálculo retorna `null`.
+   *
+   * `filingDate` é o dia em que a empresa entregou pela primeira vez as
+   * demonstrações do período à CVM (ou à SEC, para BDRs). Use essa data, e não
+   * `endDate`, para saber quando o dado ficou público. Os valores podem vir de uma
+   * reapresentação posterior. Vem `null` quando a data não é conhecida, por exemplo
+   * em ETFs e em períodos antes de 2011.
    *
    * @example
    * ```ts
@@ -514,6 +537,36 @@ export class Stocks extends APIResource {
   }
 
   /**
+   * Quantidade de ações da empresa por espécie: ordinárias (ON), preferenciais (PN)
+   * e total.
+   *
+   * Use para calcular valor de mercado por classe, acompanhar emissões e recompras,
+   * e montar séries por ação sem viés.
+   *
+   * A contagem é da empresa, não do ticker: PETR3 e PETR4 trazem os mesmos números.
+   * Units não são contadas à parte.
+   *
+   * O padrão `mode=current` traz a contagem mais recente. `mode=history` traz todas
+   * as contagens, da mais recente para a mais antiga, filtradas por `startDate` e
+   * `endDate`.
+   *
+   * `date` é a data a que a contagem se refere: o fim de cada trimestre a partir de
+   * 2020, e o formulário de referência anual nos anos anteriores. Os números são os
+   * que a empresa informou na data, sem ajuste por desdobramentos ou grupamentos
+   * posteriores. Uma contagem com data futura só aparece a partir dessa data.
+   *
+   * @example
+   * ```ts
+   * const response = await client.v2.stocks.shares({
+   *   symbols: 'PETR4,VALE3',
+   * });
+   * ```
+   */
+  shares(query: StockSharesParams, options?: RequestOptions): APIPromise<StockSharesResponse> {
+    return this._client.get('/api/v2/stocks/shares', { query, ...options });
+  }
+
+  /**
    * Múltiplos e indicadores por ação: P/L, P/VP, EV/EBIT, EV/EBITDA, beta, dividend
    * yield, lucro por ação, valor patrimonial por ação e market cap.
    *
@@ -583,6 +636,9 @@ export class Stocks extends APIResource {
    * Use para ver quanto a empresa paga de salários, impostos e juros, e quanto fica
    * com os acionistas.
    *
+   * `depreciationAndAmortization` traz a depreciação, a amortização e a exaustão do
+   * período.
+   *
    * O padrão é `period=annual`. Use `period=quarterly` para trimestres. `startDate`
    * e `endDate` filtram pela data de encerramento do período.
    *
@@ -594,6 +650,12 @@ export class Stocks extends APIResource {
    * do mesmo ano. Sem relatório anual, a base é a que tem o trimestre mais recente.
    * Em empate, a consolidada vale. Lacunas não são preenchidas com a outra base. Um
    * período sem os dados necessários para o cálculo retorna `null`.
+   *
+   * `filingDate` é o dia em que a empresa entregou pela primeira vez as
+   * demonstrações do período à CVM (ou à SEC, para BDRs). Use essa data, e não
+   * `endDate`, para saber quando o dado ficou público. Os valores podem vir de uma
+   * reapresentação posterior. Vem `null` quando a data não é conhecida, por exemplo
+   * em ETFs e em períodos antes de 2011.
    *
    * @example
    * ```ts
@@ -2212,6 +2274,20 @@ export namespace StockShareholdersResponse {
   }
 }
 
+export interface StockSharesResponse {
+  /**
+   * Data e hora da requisição em ISO 8601.
+   */
+  requestedAt: string;
+
+  results: Array<StockFundamentalsSeries>;
+
+  /**
+   * Tempo de processamento, em milissegundos.
+   */
+  took: number;
+}
+
 export interface StockStatisticsResponse {
   /**
    * Data e hora da requisição em ISO 8601.
@@ -3133,6 +3209,31 @@ export interface StockShareholdersParams {
   symbols: string;
 }
 
+export interface StockSharesParams {
+  /**
+   * Tickers separados por vírgula. Ex.: PETR4,VALE3. `requestedSymbol` identifica o
+   * ticker enviado e `symbol` identifica os dados retornados.
+   */
+  symbols: string;
+
+  /**
+   * Data final no formato YYYY-MM-DD. Filtra pela data da contagem em
+   * `mode=history`.
+   */
+  endDate?: string;
+
+  /**
+   * `current` traz o valor atual. `history` traz a série definida por `period`.
+   */
+  mode?: 'current' | 'history';
+
+  /**
+   * Data inicial no formato YYYY-MM-DD. Filtra pela data da contagem em
+   * `mode=history`.
+   */
+  startDate?: string;
+}
+
 export interface StockStatisticsParams {
   /**
    * Tickers separados por vírgula. Ex.: PETR4,VALE3. `requestedSymbol` identifica o
@@ -3235,6 +3336,7 @@ export declare namespace Stocks {
     type StockQuoteResponse as StockQuoteResponse,
     type StockScreenerResponse as StockScreenerResponse,
     type StockShareholdersResponse as StockShareholdersResponse,
+    type StockSharesResponse as StockSharesResponse,
     type StockStatisticsResponse as StockStatisticsResponse,
     type StockTechnicalIndicatorsResponse as StockTechnicalIndicatorsResponse,
     type StockValueAddedResponse as StockValueAddedResponse,
@@ -3251,6 +3353,7 @@ export declare namespace Stocks {
     type StockQuoteParams as StockQuoteParams,
     type StockScreenerParams as StockScreenerParams,
     type StockShareholdersParams as StockShareholdersParams,
+    type StockSharesParams as StockSharesParams,
     type StockStatisticsParams as StockStatisticsParams,
     type StockTechnicalIndicatorsParams as StockTechnicalIndicatorsParams,
     type StockValueAddedParams as StockValueAddedParams,
