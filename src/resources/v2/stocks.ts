@@ -507,6 +507,36 @@ export class Stocks extends APIResource {
   }
 
   /**
+   * Quantidade de ações da empresa por espécie: ordinárias (ON), preferenciais (PN)
+   * e total.
+   *
+   * Use para calcular valor de mercado por classe, acompanhar emissões e recompras,
+   * e montar séries por ação sem viés.
+   *
+   * A contagem é da empresa, não do ticker: PETR3 e PETR4 trazem os mesmos números.
+   * Units não são contadas à parte.
+   *
+   * O padrão `mode=current` traz a contagem mais recente. `mode=history` traz todas
+   * as contagens, da mais recente para a mais antiga, filtradas por `startDate` e
+   * `endDate`.
+   *
+   * `date` é a data a que a contagem se refere: o fim de cada trimestre a partir de
+   * 2020, e o formulário de referência anual nos anos anteriores. Os números são os
+   * que a empresa informou na data, sem ajuste por desdobramentos ou grupamentos
+   * posteriores. Uma contagem com data futura só aparece a partir dessa data.
+   *
+   * @example
+   * ```ts
+   * const response = await client.v2.stocks.shares({
+   *   symbols: 'PETR4,VALE3',
+   * });
+   * ```
+   */
+  shares(query: StockSharesParams, options?: RequestOptions): APIPromise<StockSharesResponse> {
+    return this._client.get('/api/v2/stocks/shares', { query, ...options });
+  }
+
+  /**
    * Múltiplos e indicadores por ação: P/L, P/VP, beta, dividend yield, lucro por
    * ação, valor patrimonial por ação e market cap.
    *
@@ -2199,6 +2229,20 @@ export namespace StockShareholdersResponse {
   }
 }
 
+export interface StockSharesResponse {
+  /**
+   * Data e hora da requisição em ISO 8601.
+   */
+  requestedAt: string;
+
+  results: Array<StockFundamentalsSeries>;
+
+  /**
+   * Tempo de processamento, em milissegundos.
+   */
+  took: number;
+}
+
 export interface StockStatisticsResponse {
   /**
    * Data e hora da requisição em ISO 8601.
@@ -3120,6 +3164,31 @@ export interface StockShareholdersParams {
   symbols: string;
 }
 
+export interface StockSharesParams {
+  /**
+   * Tickers separados por vírgula. Ex.: PETR4,VALE3. `requestedSymbol` identifica o
+   * ticker enviado e `symbol` identifica os dados retornados.
+   */
+  symbols: string;
+
+  /**
+   * Data final no formato YYYY-MM-DD. Filtra pela data da contagem em
+   * `mode=history`.
+   */
+  endDate?: string;
+
+  /**
+   * `current` traz o valor atual. `history` traz a série definida por `period`.
+   */
+  mode?: 'current' | 'history';
+
+  /**
+   * Data inicial no formato YYYY-MM-DD. Filtra pela data da contagem em
+   * `mode=history`.
+   */
+  startDate?: string;
+}
+
 export interface StockStatisticsParams {
   /**
    * Tickers separados por vírgula. Ex.: PETR4,VALE3. `requestedSymbol` identifica o
@@ -3222,6 +3291,7 @@ export declare namespace Stocks {
     type StockQuoteResponse as StockQuoteResponse,
     type StockScreenerResponse as StockScreenerResponse,
     type StockShareholdersResponse as StockShareholdersResponse,
+    type StockSharesResponse as StockSharesResponse,
     type StockStatisticsResponse as StockStatisticsResponse,
     type StockTechnicalIndicatorsResponse as StockTechnicalIndicatorsResponse,
     type StockValueAddedResponse as StockValueAddedResponse,
@@ -3238,6 +3308,7 @@ export declare namespace Stocks {
     type StockQuoteParams as StockQuoteParams,
     type StockScreenerParams as StockScreenerParams,
     type StockShareholdersParams as StockShareholdersParams,
+    type StockSharesParams as StockSharesParams,
     type StockStatisticsParams as StockStatisticsParams,
     type StockTechnicalIndicatorsParams as StockTechnicalIndicatorsParams,
     type StockValueAddedParams as StockValueAddedParams,
