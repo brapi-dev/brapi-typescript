@@ -85,6 +85,18 @@ Methods:
 
 - <code title="get /api/v2/dictionary">client.v2.dictionary.<a href="./src/resources/v2/dictionary.ts">retrieve</a>({ ...params }) -> DictionaryRetrieveResponse</code>
 
+## Market
+
+Types:
+
+- <code><a href="./src/resources/v2/market.ts">MarketCalendarResponse</a></code>
+- <code><a href="./src/resources/v2/market.ts">MarketStatusResponse</a></code>
+
+Methods:
+
+- <code title="get /api/v2/market/calendar">client.v2.market.<a href="./src/resources/v2/market.ts">calendar</a>({ ...params }) -> MarketCalendarResponse</code>
+- <code title="get /api/v2/market/status">client.v2.market.<a href="./src/resources/v2/market.ts">status</a>({ ...params }) -> MarketStatusResponse</code>
+
 ## Stocks
 
 Types:
@@ -104,6 +116,7 @@ Types:
 - <code><a href="./src/resources/v2/stocks.ts">StockScreenerResponse</a></code>
 - <code><a href="./src/resources/v2/stocks.ts">StockShareholdersResponse</a></code>
 - <code><a href="./src/resources/v2/stocks.ts">StockStatisticsResponse</a></code>
+- <code><a href="./src/resources/v2/stocks.ts">StockTechnicalIndicatorsResponse</a></code>
 - <code><a href="./src/resources/v2/stocks.ts">StockValueAddedResponse</a></code>
 
 Methods:
@@ -122,6 +135,7 @@ Methods:
 - <code title="get /api/v2/stocks/screener">client.v2.stocks.<a href="./src/resources/v2/stocks.ts">screener</a>({ ...params }) -> StockScreenerResponse</code>
 - <code title="get /api/v2/stocks/shareholders">client.v2.stocks.<a href="./src/resources/v2/stocks.ts">shareholders</a>({ ...params }) -> StockShareholdersResponse</code>
 - <code title="get /api/v2/stocks/statistics">client.v2.stocks.<a href="./src/resources/v2/stocks.ts">statistics</a>({ ...params }) -> StockStatisticsResponse</code>
+- <code title="get /api/v2/stocks/technical-indicators">client.v2.stocks.<a href="./src/resources/v2/stocks.ts">technicalIndicators</a>({ ...params }) -> StockTechnicalIndicatorsResponse</code>
 - <code title="get /api/v2/stocks/value-added">client.v2.stocks.<a href="./src/resources/v2/stocks.ts">valueAdded</a>({ ...params }) -> StockValueAddedResponse</code>
 
 ## RevenueSources

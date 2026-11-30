@@ -383,6 +383,28 @@ describe('resource stocks', () => {
     });
   });
 
+  test('technicalIndicators: only required params', async () => {
+    const responsePromise = client.v2.stocks.technicalIndicators({ symbols: 'PETR4' });
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  test('technicalIndicators: required and optional params', async () => {
+    const response = await client.v2.stocks.technicalIndicators({
+      symbols: 'PETR4',
+      indicators: 'rsi,sma,ema,macd',
+      interval: '1d',
+      period: 14,
+      range: '3mo',
+      sortOrder: 'desc',
+    });
+  });
+
   test('valueAdded: only required params', async () => {
     const responsePromise = client.v2.stocks.valueAdded({ symbols: 'PETR4,VALE3' });
     const rawResponse = await responsePromise.asResponse();

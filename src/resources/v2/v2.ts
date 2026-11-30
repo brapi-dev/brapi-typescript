@@ -61,6 +61,14 @@ import {
   MacroSeriesObservation,
   MacroSeriesPublic,
 } from './macro';
+import * as MarketAPI from './market';
+import {
+  Market,
+  MarketCalendarParams,
+  MarketCalendarResponse,
+  MarketStatusParams,
+  MarketStatusResponse,
+} from './market';
 import * as NewsAPI from './news';
 import {
   News,
@@ -120,6 +128,8 @@ import {
   StockShareholdersResponse,
   StockStatisticsParams,
   StockStatisticsResponse,
+  StockTechnicalIndicatorsParams,
+  StockTechnicalIndicatorsResponse,
   StockValueAddedParams,
   StockValueAddedResponse,
   Stocks,
@@ -215,6 +225,7 @@ export class V2 extends APIResource {
   inflation: InflationAPI.Inflation = new InflationAPI.Inflation(this._client);
   primeRate: PrimeRateAPI.PrimeRate = new PrimeRateAPI.PrimeRate(this._client);
   dictionary: DictionaryAPI.Dictionary = new DictionaryAPI.Dictionary(this._client);
+  market: MarketAPI.Market = new MarketAPI.Market(this._client);
   stocks: StocksAPI.Stocks = new StocksAPI.Stocks(this._client);
   revenueSources: RevenueSourcesAPI.RevenueSources = new RevenueSourcesAPI.RevenueSources(this._client);
   tickers: TickersAPI.Tickers = new TickersAPI.Tickers(this._client);
@@ -235,6 +246,7 @@ V2.Currency = Currency;
 V2.Inflation = Inflation;
 V2.PrimeRate = PrimeRate;
 V2.Dictionary = Dictionary;
+V2.Market = Market;
 V2.Stocks = Stocks;
 V2.RevenueSources = RevenueSources;
 V2.Tickers = Tickers;
@@ -291,6 +303,14 @@ export declare namespace V2 {
   };
 
   export {
+    Market as Market,
+    type MarketCalendarResponse as MarketCalendarResponse,
+    type MarketStatusResponse as MarketStatusResponse,
+    type MarketCalendarParams as MarketCalendarParams,
+    type MarketStatusParams as MarketStatusParams,
+  };
+
+  export {
     Stocks as Stocks,
     type StockFundamentalsSeries as StockFundamentalsSeries,
     type StockBalanceSheetResponse as StockBalanceSheetResponse,
@@ -307,6 +327,7 @@ export declare namespace V2 {
     type StockScreenerResponse as StockScreenerResponse,
     type StockShareholdersResponse as StockShareholdersResponse,
     type StockStatisticsResponse as StockStatisticsResponse,
+    type StockTechnicalIndicatorsResponse as StockTechnicalIndicatorsResponse,
     type StockValueAddedResponse as StockValueAddedResponse,
     type StockBalanceSheetParams as StockBalanceSheetParams,
     type StockCashFlowParams as StockCashFlowParams,
@@ -322,6 +343,7 @@ export declare namespace V2 {
     type StockScreenerParams as StockScreenerParams,
     type StockShareholdersParams as StockShareholdersParams,
     type StockStatisticsParams as StockStatisticsParams,
+    type StockTechnicalIndicatorsParams as StockTechnicalIndicatorsParams,
     type StockValueAddedParams as StockValueAddedParams,
   };
 
