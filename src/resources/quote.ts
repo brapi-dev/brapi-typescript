@@ -571,6 +571,14 @@ export interface FinancialDataEntry {
    * Data de atualização
    */
   updatedAt: string | null;
+
+  /**
+   * ROIC: EBIT dos últimos 4 trimestres × (1 − 34%), dividido por patrimônio
+   * líquido + dívida bruta − caixa e aplicações de curto prazo. `null` para bancos e
+   * seguradoras, sem algum dado, com capital investido zero ou negativo, ou, nos
+   * valores atuais, quando o último balanço tem mais de 16 meses.
+   */
+  returnOnInvestedCapital?: number | null;
 }
 
 export interface QuoteRetrieveResponse {
