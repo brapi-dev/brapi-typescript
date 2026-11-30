@@ -27,6 +27,12 @@ export class Stocks extends APIResource {
    * controladora. Empresas sem controladas entregam só o individual. Cada período
    * usa o consolidado quando ele existe.
    *
+   * `filingDate` é o dia em que a empresa entregou pela primeira vez as
+   * demonstrações do período à CVM (ou à SEC, para BDRs). Use essa data, e não
+   * `endDate`, para saber quando o dado ficou público. Os valores podem vir de uma
+   * reapresentação posterior. Vem `null` quando a data não é conhecida, por exemplo
+   * em ETFs e em períodos antes de 2011.
+   *
    * @example
    * ```ts
    * const response = await client.v2.stocks.balanceSheet({
@@ -56,7 +62,8 @@ export class Stocks extends APIResource {
    * quando um dos dois falta.
    *
    * `depreciationAndAmortization` só vem preenchido para BDRs com demonstrações da
-   * SEC. Para empresas da CVM, a depreciação está na DVA.
+   * SEC. Para empresas da CVM, use `depreciationAndAmortization` da
+   * [DVA](https://brapi.dev/docs/acoes/valor-adicionado).
    *
    * `consolidationType` informa a base de cada período: `consolidated` para o
    * demonstrativo consolidado ou `individual` para o demonstrativo só da
@@ -66,6 +73,12 @@ export class Stocks extends APIResource {
    * do mesmo ano. Sem relatório anual, a base é a que tem o trimestre mais recente.
    * Em empate, a consolidada vale. Lacunas não são preenchidas com a outra base. Um
    * período sem os dados necessários para o cálculo retorna `null`.
+   *
+   * `filingDate` é o dia em que a empresa entregou pela primeira vez as
+   * demonstrações do período à CVM (ou à SEC, para BDRs). Use essa data, e não
+   * `endDate`, para saber quando o dado ficou público. Os valores podem vir de uma
+   * reapresentação posterior. Vem `null` quando a data não é conhecida, por exemplo
+   * em ETFs e em períodos antes de 2011.
    *
    * @example
    * ```ts
@@ -244,6 +257,10 @@ export class Stocks extends APIResource {
    * Cada trimestre traz o valor do trimestre isolado, sem somar os trimestres
    * anteriores do ano.
    *
+   * `financialExpenses` traz as despesas financeiras, com os juros da dívida, e
+   * `financialResult` o resultado financeiro líquido. `interestExpense` só vem
+   * preenchido para BDRs com demonstrações da SEC.
+   *
    * Em ETFs, `netIncome` é o resultado do fundo, `sellingGeneralAdministrative` são
    * as taxas e despesas do fundo e `totalRevenue` é o resultado da carteira antes
    * delas. Um período só aparece quando o resultado de cada mês confere com a
@@ -257,6 +274,12 @@ export class Stocks extends APIResource {
    * do mesmo ano. Sem relatório anual, a base é a que tem o trimestre mais recente.
    * Em empate, a consolidada vale. Lacunas não são preenchidas com a outra base. Um
    * período sem os dados necessários para o cálculo retorna `null`.
+   *
+   * `filingDate` é o dia em que a empresa entregou pela primeira vez as
+   * demonstrações do período à CVM (ou à SEC, para BDRs). Use essa data, e não
+   * `endDate`, para saber quando o dado ficou público. Os valores podem vir de uma
+   * reapresentação posterior. Vem `null` quando a data não é conhecida, por exemplo
+   * em ETFs e em períodos antes de 2011.
    *
    * @example
    * ```ts
@@ -570,6 +593,9 @@ export class Stocks extends APIResource {
    * Use para ver quanto a empresa paga de salários, impostos e juros, e quanto fica
    * com os acionistas.
    *
+   * `depreciationAndAmortization` traz a depreciação, a amortização e a exaustão do
+   * período.
+   *
    * O padrão é `period=annual`. Use `period=quarterly` para trimestres. `startDate`
    * e `endDate` filtram pela data de encerramento do período.
    *
@@ -581,6 +607,12 @@ export class Stocks extends APIResource {
    * do mesmo ano. Sem relatório anual, a base é a que tem o trimestre mais recente.
    * Em empate, a consolidada vale. Lacunas não são preenchidas com a outra base. Um
    * período sem os dados necessários para o cálculo retorna `null`.
+   *
+   * `filingDate` é o dia em que a empresa entregou pela primeira vez as
+   * demonstrações do período à CVM (ou à SEC, para BDRs). Use essa data, e não
+   * `endDate`, para saber quando o dado ficou público. Os valores podem vir de uma
+   * reapresentação posterior. Vem `null` quando a data não é conhecida, por exemplo
+   * em ETFs e em períodos antes de 2011.
    *
    * @example
    * ```ts
