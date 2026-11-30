@@ -43,7 +43,7 @@ export class Crypto extends APIResource {
    *
    * Veja as siglas em
    * [listar criptomoedas](https://brapi.dev/docs/criptomoedas/available). Planos
-   * Startup e Pro. Os períodos e intervalos aceitos dependem do plano.
+   * Startup, Pro e Business. Os períodos e intervalos aceitos dependem do plano.
    *
    * @example
    * ```ts
@@ -64,7 +64,7 @@ export class Crypto extends APIResource {
    * Use para montar seletores e validar siglas antes da chamada.
    *
    * `coins` é uma lista de siglas. Passe cada sigla no parâmetro `coin` da cotação.
-   * Filtre com `search`. Planos Startup e Pro.
+   * Filtre com `search`. Planos Startup, Pro e Business.
    *
    * @example
    * ```ts

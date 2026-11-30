@@ -16,7 +16,7 @@ export class Inflation extends APIResource {
    * Sem filtros, devolve os últimos 12 meses. Filtre com `start` e `end` no formato
    * `DD/MM/YYYY`. O IPCA de um mês sai no mês seguinte.
    *
-   * Planos Startup e Pro.
+   * Planos Startup, Pro e Business.
    *
    * @example
    * ```ts
@@ -34,7 +34,8 @@ export class Inflation extends APIResource {
    * Lista os países que o endpoint de inflação aceita. Hoje só `brazil`.
    *
    * Endpoint descontinuado. Use as
-   * [séries macroeconômicas](https://brapi.dev/docs/macro). Planos Startup e Pro.
+   * [séries macroeconômicas](https://brapi.dev/docs/macro). Planos Startup, Pro e
+   * Business.
    *
    * @example
    * ```ts
