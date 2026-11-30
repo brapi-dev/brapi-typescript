@@ -203,8 +203,9 @@ export class Stocks extends APIResource {
    * Defina a janela com `range` e `interval`, por exemplo `range=1y&interval=1d`, ou
    * com `startDate` e `endDate`. O padrão é `range=1mo` e `interval=1d`.
    *
-   * O plano define os valores aceitos em `range` e `interval` e o tamanho máximo da
-   * janela por data. Um pedido acima do limite do plano retorna erro 400.
+   * O plano define os valores aceitos em `range` e `interval`, o tamanho máximo da
+   * janela por data e quantos dias de intervalos intradiários a consulta alcança. Um
+   * pedido acima do limite do plano retorna erro.
    *
    * Em intervalos diários, `open`, `high`, `low` e `close` podem vir ajustados.
    * Nesses pontos, `close` coincide com `adjustedClose`. Outros pontos podem trazer
