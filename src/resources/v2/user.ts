@@ -57,7 +57,7 @@ export namespace UserUsageResponse {
 
     planLimit: number;
 
-    planName: 'free' | 'startup' | 'pro';
+    planName: 'free' | 'startup' | 'pro' | 'business';
 
     remainingUsage: number;
 

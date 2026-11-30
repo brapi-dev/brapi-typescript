@@ -31,7 +31,7 @@ export class Macro extends APIResource {
    * [histórico de câmbio](https://brapi.dev/docs/moedas/historico).
    *
    * Veja os códigos em [listar séries](https://brapi.dev/docs/macro/available).
-   * Planos Startup e Pro.
+   * Planos Startup, Pro e Business.
    *
    * @example
    * ```ts
@@ -54,7 +54,7 @@ export class Macro extends APIResource {
    * de um mês atrás e a Selic de ontem. `latest` é nulo quando a série não tem
    * dados.
    *
-   * Planos Startup e Pro.
+   * Planos Startup, Pro e Business.
    *
    * @example
    * ```ts
