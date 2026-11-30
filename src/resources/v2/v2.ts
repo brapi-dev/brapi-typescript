@@ -213,6 +213,8 @@ import {
   OptionExpirationsResponse,
   OptionHistoricalParams,
   OptionHistoricalResponse,
+  OptionIvRankParams,
+  OptionIvRankResponse,
   OptionSeries,
   OptionStrikesParams,
   OptionStrikesResponse,
@@ -426,10 +428,12 @@ export declare namespace V2 {
     type OptionChainResponse as OptionChainResponse,
     type OptionExpirationsResponse as OptionExpirationsResponse,
     type OptionHistoricalResponse as OptionHistoricalResponse,
+    type OptionIvRankResponse as OptionIvRankResponse,
     type OptionStrikesResponse as OptionStrikesResponse,
     type OptionChainParams as OptionChainParams,
     type OptionExpirationsParams as OptionExpirationsParams,
     type OptionHistoricalParams as OptionHistoricalParams,
+    type OptionIvRankParams as OptionIvRankParams,
     type OptionStrikesParams as OptionStrikesParams,
   };
 

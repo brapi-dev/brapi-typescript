@@ -70,6 +70,21 @@ describe('resource options', () => {
     });
   });
 
+  test('ivRank: only required params', async () => {
+    const responsePromise = client.v2.options.ivRank({ underlying: 'PETR4,VALE3' });
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  test('ivRank: required and optional params', async () => {
+    const response = await client.v2.options.ivRank({ underlying: 'PETR4,VALE3', history: 'true' });
+  });
+
   test('strikes: only required params', async () => {
     const responsePromise = client.v2.options.strikes({ expirationDate: '2026-12-18', underlying: 'PETR4' });
     const rawResponse = await responsePromise.asResponse();
