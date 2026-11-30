@@ -362,6 +362,26 @@ describe('resource stocks', () => {
     const response = await client.v2.stocks.shareholders({ symbols: 'PETR4' });
   });
 
+  test('shares: only required params', async () => {
+    const responsePromise = client.v2.stocks.shares({ symbols: 'PETR4,VALE3' });
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  test('shares: required and optional params', async () => {
+    const response = await client.v2.stocks.shares({
+      symbols: 'PETR4,VALE3',
+      endDate: '2026-12-31',
+      mode: 'current',
+      startDate: '2020-01-01',
+    });
+  });
+
   test('statistics: only required params', async () => {
     const responsePromise = client.v2.stocks.statistics({ symbols: 'PETR4,VALE3' });
     const rawResponse = await responsePromise.asResponse();
