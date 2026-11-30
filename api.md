@@ -346,6 +346,7 @@ Types:
 - <code><a href="./src/resources/v2/options/options.ts">OptionChainResponse</a></code>
 - <code><a href="./src/resources/v2/options/options.ts">OptionExpirationsResponse</a></code>
 - <code><a href="./src/resources/v2/options/options.ts">OptionHistoricalResponse</a></code>
+- <code><a href="./src/resources/v2/options/options.ts">OptionIvRankResponse</a></code>
 - <code><a href="./src/resources/v2/options/options.ts">OptionStrikesResponse</a></code>
 
 Methods:
@@ -353,6 +354,7 @@ Methods:
 - <code title="get /api/v2/options/chain">client.v2.options.<a href="./src/resources/v2/options/options.ts">chain</a>({ ...params }) -> OptionChainResponse</code>
 - <code title="get /api/v2/options/expirations">client.v2.options.<a href="./src/resources/v2/options/options.ts">expirations</a>({ ...params }) -> OptionExpirationsResponse</code>
 - <code title="get /api/v2/options/historical">client.v2.options.<a href="./src/resources/v2/options/options.ts">historical</a>({ ...params }) -> OptionHistoricalResponse</code>
+- <code title="get /api/v2/options/iv-rank">client.v2.options.<a href="./src/resources/v2/options/options.ts">ivRank</a>({ ...params }) -> OptionIvRankResponse</code>
 - <code title="get /api/v2/options/strikes">client.v2.options.<a href="./src/resources/v2/options/options.ts">strikes</a>({ ...params }) -> OptionStrikesResponse</code>
 
 ### Positions

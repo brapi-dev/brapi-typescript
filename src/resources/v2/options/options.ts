@@ -111,6 +111,40 @@ export class Options extends APIResource {
   }
 
   /**
+   * Retorna, para cada ativo subjacente, a volatilidade implícita de 30 dias no
+   * último pregão e onde ela está na faixa das últimas 52 semanas.
+   *
+   * Use para saber se as opções de um ativo estão caras ou baratas em relação ao
+   * último ano, antes de vender ou comprar volatilidade.
+   *
+   * `iv` é a volatilidade implícita no dinheiro para 30 dias corridos, anualizada em
+   * 365 dias corridos (não em 252 dias úteis), em decimal. Ela interpola os dois
+   * vencimentos em volta de 30 dias e usa só séries com negócio no dia, perto do
+   * dinheiro. Vencimentos com poucas séries negociadas ficam de fora. Pregão sem
+   * dados suficientes não tem valor e fica fora da janela.
+   *
+   * `high` e `low` são a maior e a menor mediana de 3 pregões seguidos na janela,
+   * para que um único pregão fora da curva não vire máximo ou mínimo. `ivRank` =
+   * `(iv - low) / (high - low)`, limitado de 0 a 1. `ivPercentile` é a parte dos
+   * outros pregões da janela com IV menor que a de hoje. Os dois vêm `null` com
+   * menos de 180 pregões na janela ou quando o último valor do ativo está mais de 7
+   * dias atrás do último pregão calculado; `reason` diz o motivo. `windowDays` diz
+   * quantos pregões a janela tem.
+   *
+   * Disponível no plano Pro. Sem token, aceita só `underlying=PETR4`.
+   *
+   * @example
+   * ```ts
+   * const response = await client.v2.options.ivRank({
+   *   underlying: 'PETR4,VALE3',
+   * });
+   * ```
+   */
+  ivRank(query: OptionIvRankParams, options?: RequestOptions): APIPromise<OptionIvRankResponse> {
+    return this._client.get('/api/v2/options/iv-rank', { query, ...options });
+  }
+
+  /**
    * Retorna os preços de exercício das séries negociadas de um vencimento, em ordem
    * crescente. Filtre por `call` ou `put` com `side`.
    *
@@ -478,6 +512,99 @@ export namespace OptionHistoricalResponse {
   }
 }
 
+export interface OptionIvRankResponse {
+  /**
+   * Data e hora da requisição em ISO 8601.
+   */
+  requestedAt: string;
+
+  results: Array<OptionIvRankResponse.Result>;
+
+  /**
+   * Tempo de processamento, em milissegundos.
+   */
+  took: number;
+}
+
+export namespace OptionIvRankResponse {
+  export interface Result {
+    /**
+     * Último pregão com IV calculada, YYYY-MM-DD.
+     */
+    date: string | null;
+
+    /**
+     * Maior IV da janela, pela mediana de 3 pregões seguidos.
+     */
+    high: number | null;
+
+    /**
+     * IV de 30 dias no último pregão, anualizada em 365 dias corridos, em decimal.
+     */
+    iv: number | null;
+
+    /**
+     * Parte dos outros pregões da janela com IV menor que a de `date`, de 0 a 1.
+     * `null` quando `reason` não é `null`.
+     */
+    ivPercentile: number | null;
+
+    /**
+     * (iv - low) / (high - low), limitado de 0 a 1. `null` quando `reason` não é
+     * `null`.
+     */
+    ivRank: number | null;
+
+    /**
+     * Menor IV da janela, pela mediana de 3 pregões seguidos.
+     */
+    low: number | null;
+
+    /**
+     * Por que `ivRank` vem `null`: `not_available` (dado ainda não publicado),
+     * `no_data` (sem IV para o ativo), `insufficient_history` (menos de 180 pregões na
+     * janela) ou `stale` (o último valor do ativo está mais de 7 dias atrás do último
+     * pregão calculado).
+     */
+    reason: 'not_available' | 'no_data' | 'insufficient_history' | 'stale' | null;
+
+    /**
+     * Ativo subjacente.
+     */
+    underlying: string;
+
+    /**
+     * Pregões com IV calculada nas 52 semanas que terminam em `date`.
+     */
+    windowDays: number;
+
+    /**
+     * Primeiro pregão da janela com IV calculada.
+     */
+    windowStart: string | null;
+
+    /**
+     * IV diária da janela. Só com `history=true`.
+     */
+    history?: Array<Result.History>;
+  }
+
+  export namespace Result {
+    export interface History {
+      /**
+       * Pregão, YYYY-MM-DD.
+       */
+      date: string;
+
+      /**
+       * IV de 30 dias no fechamento do pregão, anualizada em 365 dias corridos, em
+       * decimal.
+       */
+      iv: number;
+    }
+  }
+}
+
 export interface OptionStrikesResponse {
   /**
    * Vencimento consultado, no formato YYYY-MM-DD.
@@ -594,6 +721,18 @@ export interface OptionHistoricalParams {
   strike?: number | null;
 }
 
+export interface OptionIvRankParams {
+  /**
+   * Um ou mais tickers do ativo subjacente, separados por vírgula. Máximo: 20.
+   */
+  underlying: string;
+
+  /**
+   * `true` inclui a IV diária da janela em `history`. Padrão: `false`.
+   */
+  history?: 'true' | 'false';
+}
+
 export interface OptionStrikesParams {
   /**
    * Data de vencimento, no formato YYYY-MM-DD. Veja os vencimentos em
@@ -621,10 +760,12 @@ export declare namespace Options {
     type OptionChainResponse as OptionChainResponse,
     type OptionExpirationsResponse as OptionExpirationsResponse,
     type OptionHistoricalResponse as OptionHistoricalResponse,
+    type OptionIvRankResponse as OptionIvRankResponse,
     type OptionStrikesResponse as OptionStrikesResponse,
     type OptionChainParams as OptionChainParams,
     type OptionExpirationsParams as OptionExpirationsParams,
     type OptionHistoricalParams as OptionHistoricalParams,
+    type OptionIvRankParams as OptionIvRankParams,
     type OptionStrikesParams as OptionStrikesParams,
   };
 
