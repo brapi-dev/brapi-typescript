@@ -13,10 +13,12 @@ export {
   type OptionChainResponse,
   type OptionExpirationsResponse,
   type OptionHistoricalResponse,
+  type OptionIvRankResponse,
   type OptionStrikesResponse,
   type OptionChainParams,
   type OptionExpirationsParams,
   type OptionHistoricalParams,
+  type OptionIvRankParams,
   type OptionStrikesParams,
 } from './options';
 export {
