@@ -27,8 +27,8 @@ export class RevenueSources extends APIResource {
    * rede como receita de construção. Use `growthExConstruction` para comparar o
    * crescimento sem ela.
    *
-   * Planos Startup e Pro. FIIs, Fiagros e fundos só no plano Pro. PETR4, MGLU3,
-   * VALE3 e ITUB4 permitem testes gratuitos, sem token.
+   * Planos Startup, Pro e Business. FIIs, Fiagros e fundos nos planos Pro e
+   * Business. PETR4, MGLU3, VALE3 e ITUB4 permitem testes gratuitos, sem token.
    *
    * @example
    * ```ts
@@ -77,8 +77,8 @@ export class RevenueSources extends APIResource {
    * Bancos e seguradoras não entram: suas receitas não se comparam. Pedir essas
    * atividades retorna erro 400.
    *
-   * Planos Startup e Pro. FIIs, Fiagros e fundos só no plano Pro. PETR4, MGLU3,
-   * VALE3 e ITUB4 permitem testes gratuitos, sem token.
+   * Planos Startup, Pro e Business. FIIs, Fiagros e fundos nos planos Pro e
+   * Business. PETR4, MGLU3, VALE3 e ITUB4 permitem testes gratuitos, sem token.
    *
    * @example
    * ```ts

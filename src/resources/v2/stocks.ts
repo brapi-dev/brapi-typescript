@@ -141,8 +141,8 @@ export class Stocks extends APIResource {
    * Sem `symbols`, o intervalo máximo é de 366 dias. Com `symbols`, ele é de 10
    * anos. Use `updatedSince` para receber só as divulgações alteradas.
    *
-   * Todos os planos. A lista `debentures` vem preenchida só no plano Pro. PETR4,
-   * MGLU3, VALE3 e ITUB4 permitem testes gratuitos, sem token.
+   * Todos os planos. A lista `debentures` vem preenchida nos planos Pro e Business.
+   * PETR4, MGLU3, VALE3 e ITUB4 permitem testes gratuitos, sem token.
    *
    * @example
    * ```ts
@@ -203,8 +203,10 @@ export class Stocks extends APIResource {
    * Defina a janela com `range` e `interval`, por exemplo `range=1y&interval=1d`, ou
    * com `startDate` e `endDate`. O padrão é `range=1mo` e `interval=1d`.
    *
-   * O plano define os valores aceitos em `range` e `interval` e o tamanho máximo da
-   * janela por data. Um pedido acima do limite do plano retorna erro 400.
+   * O plano define os valores aceitos em `range` e `interval`, o tamanho máximo da
+   * janela por data e quantos dias de intervalos intradiários a consulta alcança. Um
+   * pedido acima do limite do plano retorna erro. Com `interval=1m` e início há mais
+   * de 7 dias, a consulta aceita até 10 símbolos.
    *
    * Em intervalos diários, `open`, `high`, `low` e `close` podem vir ajustados.
    * Nesses pontos, `close` coincide com `adjustedClose`. Outros pontos podem trazer
@@ -420,45 +422,45 @@ export class Stocks extends APIResource {
    * último preço da unit. `dividendYield` soma os proventos em dinheiro dos últimos
    * 12 meses.
    *
-   * Planos Startup e Pro. Os indicadores do plano Pro não vêm em `metrics` no plano
-   * Startup. Um filtro ou uma ordenação com esses indicadores no plano Startup
-   * retorna 403.
+   * Planos Startup, Pro e Business. Os indicadores do plano Pro não vêm em `metrics`
+   * no plano Startup. Um filtro ou uma ordenação com esses indicadores no plano
+   * Startup retorna 403.
    *
-   * | Indicador                    | Chave                  | Unidade                    | Plano         |
-   * | ---------------------------- | ---------------------- | -------------------------- | ------------- |
-   * | Preço                        | `lastPrice`            | reais                      | Startup e Pro |
-   * | Variação no dia              | `changePercent`        | porcentagem (2.81 = 2,81%) | Startup e Pro |
-   * | Volume                       | `volume`               | ações                      | Startup e Pro |
-   * | Valor de mercado             | `marketCap`            | reais                      | Startup e Pro |
-   * | P/L                          | `trailingPE`           | múltiplo                   | Startup e Pro |
-   * | P/VP                         | `priceToBook`          | múltiplo                   | Startup e Pro |
-   * | EV/EBITDA                    | `enterpriseToEbitda`   | múltiplo                   | Startup e Pro |
-   * | EV/Receita                   | `enterpriseToRevenue`  | múltiplo                   | Startup e Pro |
-   * | PEG                          | `pegRatio`             | múltiplo                   | Startup e Pro |
-   * | LPA                          | `earningsPerShare`     | reais                      | Startup e Pro |
-   * | VPA                          | `bookValuePerShare`    | reais                      | Startup e Pro |
-   * | Margem líquida               | `netMargin`            | fração (0.06 = 6%)         | Startup e Pro |
-   * | Valor da firma               | `enterpriseValue`      | reais                      | Startup e Pro |
-   * | Variação 52 semanas          | `fiftyTwoWeekChange`   | fração (0.06 = 6%)         | Startup e Pro |
-   * | Dividend yield               | `dividendYield`        | fração (0.06 = 6%)         | Startup e Pro |
-   * | ROE                          | `returnOnEquity`       | fração (0.06 = 6%)         | Pro           |
-   * | ROA                          | `returnOnAssets`       | fração (0.06 = 6%)         | Pro           |
-   * | Margem bruta                 | `grossMargin`          | fração (0.06 = 6%)         | Pro           |
-   * | Margem EBITDA                | `ebitdaMargin`         | fração (0.06 = 6%)         | Pro           |
-   * | Margem operacional           | `operatingMargin`      | fração (0.06 = 6%)         | Pro           |
-   * | Dívida/PL                    | `debtToEquity`         | múltiplo                   | Pro           |
-   * | Dívida líquida/EBITDA        | `netDebtToEbitda`      | múltiplo                   | Pro           |
-   * | Liquidez corrente            | `currentRatio`         | múltiplo                   | Pro           |
-   * | Liquidez seca                | `quickRatio`           | múltiplo                   | Pro           |
-   * | Crescimento da receita       | `revenueGrowth`        | fração (0.06 = 6%)         | Pro           |
-   * | Crescimento do lucro         | `earningsGrowth`       | fração (0.06 = 6%)         | Pro           |
-   * | Crescimento anual da receita | `revenueGrowthAnnual`  | fração (0.06 = 6%)         | Pro           |
-   * | Crescimento anual do lucro   | `earningsGrowthAnnual` | fração (0.06 = 6%)         | Pro           |
-   * | Receita                      | `totalRevenue`         | reais                      | Pro           |
-   * | EBITDA                       | `ebitda`               | reais                      | Pro           |
-   * | Fluxo de caixa livre         | `freeCashflow`         | reais                      | Pro           |
-   * | Dívida bruta                 | `totalDebt`            | reais                      | Pro           |
-   * | Caixa                        | `totalCash`            | reais                      | Pro           |
+   * | Indicador                    | Chave                  | Unidade                    | Plano mínimo |
+   * | ---------------------------- | ---------------------- | -------------------------- | ------------ |
+   * | Preço                        | `lastPrice`            | reais                      | Startup      |
+   * | Variação no dia              | `changePercent`        | porcentagem (2.81 = 2,81%) | Startup      |
+   * | Volume                       | `volume`               | ações                      | Startup      |
+   * | Valor de mercado             | `marketCap`            | reais                      | Startup      |
+   * | P/L                          | `trailingPE`           | múltiplo                   | Startup      |
+   * | P/VP                         | `priceToBook`          | múltiplo                   | Startup      |
+   * | EV/EBITDA                    | `enterpriseToEbitda`   | múltiplo                   | Startup      |
+   * | EV/Receita                   | `enterpriseToRevenue`  | múltiplo                   | Startup      |
+   * | PEG                          | `pegRatio`             | múltiplo                   | Startup      |
+   * | LPA                          | `earningsPerShare`     | reais                      | Startup      |
+   * | VPA                          | `bookValuePerShare`    | reais                      | Startup      |
+   * | Margem líquida               | `netMargin`            | fração (0.06 = 6%)         | Startup      |
+   * | Valor da firma               | `enterpriseValue`      | reais                      | Startup      |
+   * | Variação 52 semanas          | `fiftyTwoWeekChange`   | fração (0.06 = 6%)         | Startup      |
+   * | Dividend yield               | `dividendYield`        | fração (0.06 = 6%)         | Startup      |
+   * | ROE                          | `returnOnEquity`       | fração (0.06 = 6%)         | Pro          |
+   * | ROA                          | `returnOnAssets`       | fração (0.06 = 6%)         | Pro          |
+   * | Margem bruta                 | `grossMargin`          | fração (0.06 = 6%)         | Pro          |
+   * | Margem EBITDA                | `ebitdaMargin`         | fração (0.06 = 6%)         | Pro          |
+   * | Margem operacional           | `operatingMargin`      | fração (0.06 = 6%)         | Pro          |
+   * | Dívida/PL                    | `debtToEquity`         | múltiplo                   | Pro          |
+   * | Dívida líquida/EBITDA        | `netDebtToEbitda`      | múltiplo                   | Pro          |
+   * | Liquidez corrente            | `currentRatio`         | múltiplo                   | Pro          |
+   * | Liquidez seca                | `quickRatio`           | múltiplo                   | Pro          |
+   * | Crescimento da receita       | `revenueGrowth`        | fração (0.06 = 6%)         | Pro          |
+   * | Crescimento do lucro         | `earningsGrowth`       | fração (0.06 = 6%)         | Pro          |
+   * | Crescimento anual da receita | `revenueGrowthAnnual`  | fração (0.06 = 6%)         | Pro          |
+   * | Crescimento anual do lucro   | `earningsGrowthAnnual` | fração (0.06 = 6%)         | Pro          |
+   * | Receita                      | `totalRevenue`         | reais                      | Pro          |
+   * | EBITDA                       | `ebitda`               | reais                      | Pro          |
+   * | Fluxo de caixa livre         | `freeCashflow`         | reais                      | Pro          |
+   * | Dívida bruta                 | `totalDebt`            | reais                      | Pro          |
+   * | Caixa                        | `totalCash`            | reais                      | Pro          |
    *
    * @example
    * ```ts
@@ -2670,182 +2672,190 @@ export interface StockQuoteParams {
 
 export interface StockScreenerParams {
   /**
-   * VPA: valor máximo, inclusive. Unidade: reais. Plano Startup e Pro.
+   * VPA: valor máximo, inclusive. Unidade: reais. Plano mínimo: Startup.
    */
   bookValuePerShareMax?: number;
 
   /**
-   * VPA: valor mínimo, inclusive. Unidade: reais. Plano Startup e Pro.
+   * VPA: valor mínimo, inclusive. Unidade: reais. Plano mínimo: Startup.
    */
   bookValuePerShareMin?: number;
 
   /**
    * Variação no dia: valor máximo, inclusive. Unidade: porcentagem (2.81 = 2,81%).
-   * Plano Startup e Pro.
+   * Plano mínimo: Startup.
    */
   changePercentMax?: number;
 
   /**
    * Variação no dia: valor mínimo, inclusive. Unidade: porcentagem (2.81 = 2,81%).
-   * Plano Startup e Pro.
+   * Plano mínimo: Startup.
    */
   changePercentMin?: number;
 
   /**
-   * Liquidez corrente: valor máximo, inclusive. Unidade: múltiplo. Plano Pro.
+   * Liquidez corrente: valor máximo, inclusive. Unidade: múltiplo. Plano mínimo:
+   * Pro.
    */
   currentRatioMax?: number;
 
   /**
-   * Liquidez corrente: valor mínimo, inclusive. Unidade: múltiplo. Plano Pro.
+   * Liquidez corrente: valor mínimo, inclusive. Unidade: múltiplo. Plano mínimo:
+   * Pro.
    */
   currentRatioMin?: number;
 
   /**
-   * Dívida/PL: valor máximo, inclusive. Unidade: múltiplo. Plano Pro.
+   * Dívida/PL: valor máximo, inclusive. Unidade: múltiplo. Plano mínimo: Pro.
    */
   debtToEquityMax?: number;
 
   /**
-   * Dívida/PL: valor mínimo, inclusive. Unidade: múltiplo. Plano Pro.
+   * Dívida/PL: valor mínimo, inclusive. Unidade: múltiplo. Plano mínimo: Pro.
    */
   debtToEquityMin?: number;
 
   /**
    * Dividend yield: valor máximo, inclusive. Unidade: fração (0.06 = 6%). Plano
-   * Startup e Pro.
+   * mínimo: Startup.
    */
   dividendYieldMax?: number;
 
   /**
    * Dividend yield: valor mínimo, inclusive. Unidade: fração (0.06 = 6%). Plano
-   * Startup e Pro.
+   * mínimo: Startup.
    */
   dividendYieldMin?: number;
 
   /**
    * Crescimento anual do lucro: valor máximo, inclusive. Unidade: fração (0.06 =
-   * 6%). Plano Pro.
+   * 6%). Plano mínimo: Pro.
    */
   earningsGrowthAnnualMax?: number;
 
   /**
    * Crescimento anual do lucro: valor mínimo, inclusive. Unidade: fração (0.06 =
-   * 6%). Plano Pro.
+   * 6%). Plano mínimo: Pro.
    */
   earningsGrowthAnnualMin?: number;
 
   /**
    * Crescimento do lucro: valor máximo, inclusive. Unidade: fração (0.06 = 6%).
-   * Plano Pro.
+   * Plano mínimo: Pro.
    */
   earningsGrowthMax?: number;
 
   /**
    * Crescimento do lucro: valor mínimo, inclusive. Unidade: fração (0.06 = 6%).
-   * Plano Pro.
+   * Plano mínimo: Pro.
    */
   earningsGrowthMin?: number;
 
   /**
-   * LPA: valor máximo, inclusive. Unidade: reais. Plano Startup e Pro.
+   * LPA: valor máximo, inclusive. Unidade: reais. Plano mínimo: Startup.
    */
   earningsPerShareMax?: number;
 
   /**
-   * LPA: valor mínimo, inclusive. Unidade: reais. Plano Startup e Pro.
+   * LPA: valor mínimo, inclusive. Unidade: reais. Plano mínimo: Startup.
    */
   earningsPerShareMin?: number;
 
   /**
-   * Margem EBITDA: valor máximo, inclusive. Unidade: fração (0.06 = 6%). Plano Pro.
+   * Margem EBITDA: valor máximo, inclusive. Unidade: fração (0.06 = 6%). Plano
+   * mínimo: Pro.
    */
   ebitdaMarginMax?: number;
 
   /**
-   * Margem EBITDA: valor mínimo, inclusive. Unidade: fração (0.06 = 6%). Plano Pro.
+   * Margem EBITDA: valor mínimo, inclusive. Unidade: fração (0.06 = 6%). Plano
+   * mínimo: Pro.
    */
   ebitdaMarginMin?: number;
 
   /**
-   * EBITDA: valor máximo, inclusive. Unidade: reais. Plano Pro.
+   * EBITDA: valor máximo, inclusive. Unidade: reais. Plano mínimo: Pro.
    */
   ebitdaMax?: number;
 
   /**
-   * EBITDA: valor mínimo, inclusive. Unidade: reais. Plano Pro.
+   * EBITDA: valor mínimo, inclusive. Unidade: reais. Plano mínimo: Pro.
    */
   ebitdaMin?: number;
 
   /**
-   * EV/EBITDA: valor máximo, inclusive. Unidade: múltiplo. Plano Startup e Pro.
+   * EV/EBITDA: valor máximo, inclusive. Unidade: múltiplo. Plano mínimo: Startup.
    */
   enterpriseToEbitdaMax?: number;
 
   /**
-   * EV/EBITDA: valor mínimo, inclusive. Unidade: múltiplo. Plano Startup e Pro.
+   * EV/EBITDA: valor mínimo, inclusive. Unidade: múltiplo. Plano mínimo: Startup.
    */
   enterpriseToEbitdaMin?: number;
 
   /**
-   * EV/Receita: valor máximo, inclusive. Unidade: múltiplo. Plano Startup e Pro.
+   * EV/Receita: valor máximo, inclusive. Unidade: múltiplo. Plano mínimo: Startup.
    */
   enterpriseToRevenueMax?: number;
 
   /**
-   * EV/Receita: valor mínimo, inclusive. Unidade: múltiplo. Plano Startup e Pro.
+   * EV/Receita: valor mínimo, inclusive. Unidade: múltiplo. Plano mínimo: Startup.
    */
   enterpriseToRevenueMin?: number;
 
   /**
-   * Valor da firma: valor máximo, inclusive. Unidade: reais. Plano Startup e Pro.
+   * Valor da firma: valor máximo, inclusive. Unidade: reais. Plano mínimo: Startup.
    */
   enterpriseValueMax?: number;
 
   /**
-   * Valor da firma: valor mínimo, inclusive. Unidade: reais. Plano Startup e Pro.
+   * Valor da firma: valor mínimo, inclusive. Unidade: reais. Plano mínimo: Startup.
    */
   enterpriseValueMin?: number;
 
   /**
    * Variação 52 semanas: valor máximo, inclusive. Unidade: fração (0.06 = 6%). Plano
-   * Startup e Pro.
+   * mínimo: Startup.
    */
   fiftyTwoWeekChangeMax?: number;
 
   /**
    * Variação 52 semanas: valor mínimo, inclusive. Unidade: fração (0.06 = 6%). Plano
-   * Startup e Pro.
+   * mínimo: Startup.
    */
   fiftyTwoWeekChangeMin?: number;
 
   /**
-   * Fluxo de caixa livre: valor máximo, inclusive. Unidade: reais. Plano Pro.
+   * Fluxo de caixa livre: valor máximo, inclusive. Unidade: reais. Plano mínimo:
+   * Pro.
    */
   freeCashflowMax?: number;
 
   /**
-   * Fluxo de caixa livre: valor mínimo, inclusive. Unidade: reais. Plano Pro.
+   * Fluxo de caixa livre: valor mínimo, inclusive. Unidade: reais. Plano mínimo:
+   * Pro.
    */
   freeCashflowMin?: number;
 
   /**
-   * Margem bruta: valor máximo, inclusive. Unidade: fração (0.06 = 6%). Plano Pro.
+   * Margem bruta: valor máximo, inclusive. Unidade: fração (0.06 = 6%). Plano
+   * mínimo: Pro.
    */
   grossMarginMax?: number;
 
   /**
-   * Margem bruta: valor mínimo, inclusive. Unidade: fração (0.06 = 6%). Plano Pro.
+   * Margem bruta: valor mínimo, inclusive. Unidade: fração (0.06 = 6%). Plano
+   * mínimo: Pro.
    */
   grossMarginMin?: number;
 
   /**
-   * Preço: valor máximo, inclusive. Unidade: reais. Plano Startup e Pro.
+   * Preço: valor máximo, inclusive. Unidade: reais. Plano mínimo: Startup.
    */
   lastPriceMax?: number;
 
   /**
-   * Preço: valor mínimo, inclusive. Unidade: reais. Plano Startup e Pro.
+   * Preço: valor mínimo, inclusive. Unidade: reais. Plano mínimo: Startup.
    */
   lastPriceMin?: number;
 
@@ -2855,46 +2865,50 @@ export interface StockScreenerParams {
   limit?: number;
 
   /**
-   * Valor de mercado: valor máximo, inclusive. Unidade: reais. Plano Startup e Pro.
+   * Valor de mercado: valor máximo, inclusive. Unidade: reais. Plano mínimo:
+   * Startup.
    */
   marketCapMax?: number;
 
   /**
-   * Valor de mercado: valor mínimo, inclusive. Unidade: reais. Plano Startup e Pro.
+   * Valor de mercado: valor mínimo, inclusive. Unidade: reais. Plano mínimo:
+   * Startup.
    */
   marketCapMin?: number;
 
   /**
-   * Dívida líquida/EBITDA: valor máximo, inclusive. Unidade: múltiplo. Plano Pro.
+   * Dívida líquida/EBITDA: valor máximo, inclusive. Unidade: múltiplo. Plano mínimo:
+   * Pro.
    */
   netDebtToEbitdaMax?: number;
 
   /**
-   * Dívida líquida/EBITDA: valor mínimo, inclusive. Unidade: múltiplo. Plano Pro.
+   * Dívida líquida/EBITDA: valor mínimo, inclusive. Unidade: múltiplo. Plano mínimo:
+   * Pro.
    */
   netDebtToEbitdaMin?: number;
 
   /**
    * Margem líquida: valor máximo, inclusive. Unidade: fração (0.06 = 6%). Plano
-   * Startup e Pro.
+   * mínimo: Startup.
    */
   netMarginMax?: number;
 
   /**
    * Margem líquida: valor mínimo, inclusive. Unidade: fração (0.06 = 6%). Plano
-   * Startup e Pro.
+   * mínimo: Startup.
    */
   netMarginMin?: number;
 
   /**
    * Margem operacional: valor máximo, inclusive. Unidade: fração (0.06 = 6%). Plano
-   * Pro.
+   * mínimo: Pro.
    */
   operatingMarginMax?: number;
 
   /**
    * Margem operacional: valor mínimo, inclusive. Unidade: fração (0.06 = 6%). Plano
-   * Pro.
+   * mínimo: Pro.
    */
   operatingMarginMin?: number;
 
@@ -2904,76 +2918,76 @@ export interface StockScreenerParams {
   page?: number;
 
   /**
-   * PEG: valor máximo, inclusive. Unidade: múltiplo. Plano Startup e Pro.
+   * PEG: valor máximo, inclusive. Unidade: múltiplo. Plano mínimo: Startup.
    */
   pegRatioMax?: number;
 
   /**
-   * PEG: valor mínimo, inclusive. Unidade: múltiplo. Plano Startup e Pro.
+   * PEG: valor mínimo, inclusive. Unidade: múltiplo. Plano mínimo: Startup.
    */
   pegRatioMin?: number;
 
   /**
-   * P/VP: valor máximo, inclusive. Unidade: múltiplo. Plano Startup e Pro.
+   * P/VP: valor máximo, inclusive. Unidade: múltiplo. Plano mínimo: Startup.
    */
   priceToBookMax?: number;
 
   /**
-   * P/VP: valor mínimo, inclusive. Unidade: múltiplo. Plano Startup e Pro.
+   * P/VP: valor mínimo, inclusive. Unidade: múltiplo. Plano mínimo: Startup.
    */
   priceToBookMin?: number;
 
   /**
-   * Liquidez seca: valor máximo, inclusive. Unidade: múltiplo. Plano Pro.
+   * Liquidez seca: valor máximo, inclusive. Unidade: múltiplo. Plano mínimo: Pro.
    */
   quickRatioMax?: number;
 
   /**
-   * Liquidez seca: valor mínimo, inclusive. Unidade: múltiplo. Plano Pro.
+   * Liquidez seca: valor mínimo, inclusive. Unidade: múltiplo. Plano mínimo: Pro.
    */
   quickRatioMin?: number;
 
   /**
-   * ROA: valor máximo, inclusive. Unidade: fração (0.06 = 6%). Plano Pro.
+   * ROA: valor máximo, inclusive. Unidade: fração (0.06 = 6%). Plano mínimo: Pro.
    */
   returnOnAssetsMax?: number;
 
   /**
-   * ROA: valor mínimo, inclusive. Unidade: fração (0.06 = 6%). Plano Pro.
+   * ROA: valor mínimo, inclusive. Unidade: fração (0.06 = 6%). Plano mínimo: Pro.
    */
   returnOnAssetsMin?: number;
 
   /**
-   * ROE: valor máximo, inclusive. Unidade: fração (0.06 = 6%). Plano Pro.
+   * ROE: valor máximo, inclusive. Unidade: fração (0.06 = 6%). Plano mínimo: Pro.
    */
   returnOnEquityMax?: number;
 
   /**
-   * ROE: valor mínimo, inclusive. Unidade: fração (0.06 = 6%). Plano Pro.
+   * ROE: valor mínimo, inclusive. Unidade: fração (0.06 = 6%). Plano mínimo: Pro.
    */
   returnOnEquityMin?: number;
 
   /**
    * Crescimento anual da receita: valor máximo, inclusive. Unidade: fração (0.06 =
-   * 6%). Plano Pro.
+   * 6%). Plano mínimo: Pro.
    */
   revenueGrowthAnnualMax?: number;
 
   /**
    * Crescimento anual da receita: valor mínimo, inclusive. Unidade: fração (0.06 =
-   * 6%). Plano Pro.
+   * 6%). Plano mínimo: Pro.
    */
   revenueGrowthAnnualMin?: number;
 
   /**
    * Crescimento da receita: valor máximo, inclusive. Unidade: fração (0.06 = 6%).
-   * Plano Pro.
+   * Plano mínimo: Pro.
    */
   revenueGrowthMax?: number;
 
   /**
    * Crescimento da receita: valor mínimo, inclusive. Unidade: fração (0.06 = 6%).
-   * Plano Pro.
+   * Plano mínimo: Pro.
    */
   revenueGrowthMin?: number;
 
@@ -3044,42 +3058,42 @@ export interface StockScreenerParams {
   subType?: 'stock' | 'unit' | 'fii' | 'etf' | 'fi-infra' | 'fi-agro' | 'fip' | 'fidc' | 'bdr';
 
   /**
-   * Caixa: valor máximo, inclusive. Unidade: reais. Plano Pro.
+   * Caixa: valor máximo, inclusive. Unidade: reais. Plano mínimo: Pro.
    */
   totalCashMax?: number;
 
   /**
-   * Caixa: valor mínimo, inclusive. Unidade: reais. Plano Pro.
+   * Caixa: valor mínimo, inclusive. Unidade: reais. Plano mínimo: Pro.
    */
   totalCashMin?: number;
 
   /**
-   * Dívida bruta: valor máximo, inclusive. Unidade: reais. Plano Pro.
+   * Dívida bruta: valor máximo, inclusive. Unidade: reais. Plano mínimo: Pro.
    */
   totalDebtMax?: number;
 
   /**
-   * Dívida bruta: valor mínimo, inclusive. Unidade: reais. Plano Pro.
+   * Dívida bruta: valor mínimo, inclusive. Unidade: reais. Plano mínimo: Pro.
    */
   totalDebtMin?: number;
 
   /**
-   * Receita: valor máximo, inclusive. Unidade: reais. Plano Pro.
+   * Receita: valor máximo, inclusive. Unidade: reais. Plano mínimo: Pro.
    */
   totalRevenueMax?: number;
 
   /**
-   * Receita: valor mínimo, inclusive. Unidade: reais. Plano Pro.
+   * Receita: valor mínimo, inclusive. Unidade: reais. Plano mínimo: Pro.
    */
   totalRevenueMin?: number;
 
   /**
-   * P/L: valor máximo, inclusive. Unidade: múltiplo. Plano Startup e Pro.
+   * P/L: valor máximo, inclusive. Unidade: múltiplo. Plano mínimo: Startup.
    */
   trailingPEMax?: number;
 
   /**
-   * P/L: valor mínimo, inclusive. Unidade: múltiplo. Plano Startup e Pro.
+   * P/L: valor mínimo, inclusive. Unidade: múltiplo. Plano mínimo: Startup.
    */
   trailingPEMin?: number;
 
@@ -3089,12 +3103,12 @@ export interface StockScreenerParams {
   type?: 'stock' | 'fund' | 'bdr';
 
   /**
-   * Volume: valor máximo, inclusive. Unidade: ações. Plano Startup e Pro.
+   * Volume: valor máximo, inclusive. Unidade: ações. Plano mínimo: Startup.
    */
   volumeMax?: number;
 
   /**
-   * Volume: valor mínimo, inclusive. Unidade: ações. Plano Startup e Pro.
+   * Volume: valor mínimo, inclusive. Unidade: ações. Plano mínimo: Startup.
    */
   volumeMin?: number;
 }
