@@ -45,8 +45,10 @@ export class Tickers extends APIResource {
    *
    * Envie até 20 tickers em `symbols`. Um ticker antigo é trocado pelo atual e vem
    * com `status` igual a `renamed`. Um ticker desconhecido não gera erro. Ele vem
-   * com `status` igual a `unknown` e links de busca. Um ticker de opção vem com
-   * `wrong_endpoint` e links para os endpoints de opções.
+   * com `status` igual a `unknown` e links de busca. Se for um ticker deslistado com
+   * histórico de preços, `availableData.historical` vem `true` e o link de histórico
+   * usa `range=max`. Um ticker de opção vem com `wrong_endpoint` e links para os
+   * endpoints de opções.
    *
    * Para ETFs e outros fundos listados, os links de proventos, taxas e cota apontam
    * para os endpoints de fundos.
@@ -316,8 +318,9 @@ export namespace TickerCoverageResponse {
 
     /**
      * `available`: o ticker tem dados. `renamed`: o ticker mudou e tem dados.
-     * `unknown`: o ticker não foi encontrado. `wrong_endpoint`: o ticker é de uma
-     * opção.
+     * `unknown`: o ticker não está na lista atual. Um ticker deslistado com histórico
+     * de preços vem com `availableData.historical` igual a `true`. `wrong_endpoint`: o
+     * ticker é de uma opção.
      */
     status: 'available' | 'renamed' | 'unknown' | 'wrong_endpoint';
 
