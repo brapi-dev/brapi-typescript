@@ -230,10 +230,9 @@ export interface DividendsData {
   stockDividends: Array<DividendsData.StockDividend>;
 
   /**
-   * Reservado para direitos de subscrição. Hoje vem sempre vazio: a brapi ainda não
-   * traz esses eventos.
+   * Direitos de subscrição de ações e fundos.
    */
-  subscriptions: Array<unknown>;
+  subscriptions: Array<DividendsData.Subscription>;
 }
 
 export namespace DividendsData {
@@ -426,6 +425,65 @@ export namespace DividendsData {
      * Observações.
      */
     remarks: string;
+  }
+
+  export interface Subscription {
+    /**
+     * Data de aprovação.
+     */
+    approvedOn: string | null;
+
+    /**
+     * Código ISIN do ativo recebido na subscrição.
+     */
+    assetIssued: string;
+
+    /**
+     * Código ISIN do ativo que dá o direito.
+     */
+    isinCode: string;
+
+    /**
+     * Tipo do evento: SUBSCRICAO, PRIORIDADE SUBS (direito de prioridade) ou SUBS C/
+     * RENUNC (subscrição com renúncia).
+     */
+    label: string;
+
+    /**
+     * Data-com, o último dia para comprar o ativo e ter direito à subscrição.
+     */
+    lastDatePrior: string | null;
+
+    /**
+     * Direito em % da posição na data-com. Ex.: 23,19 = 23,19 novos ativos para
+     * cada 100.
+     */
+    percentage: number;
+
+    /**
+     * Preço de subscrição por ativo, em reais.
+     */
+    priceUnit: number;
+
+    /**
+     * Observações.
+     */
+    remarks: string;
+
+    /**
+     * Data da subscrição. Pode ser nula.
+     */
+    subscriptionDate: string | null;
+
+    /**
+     * Fim da negociação do direito. Pode ser nulo.
+     */
+    tradingPeriodEnd: string | null;
+
+    /**
+     * Início da negociação do direito. Pode ser nulo.
+     */
+    tradingPeriodStart: string | null;
   }
 }
 
