@@ -102,9 +102,8 @@ export class Stocks extends APIResource {
   }
 
   /**
-   * Proventos de ações brasileiras: dividendos, JCP, bonificações, desdobramentos,
-   * grupamentos e subscrições, com valor por ação, data-com, data ex e data de
-   * pagamento.
+   * Proventos de ações brasileiras: dividendos, JCP, bonificações, desdobramentos e
+   * grupamentos, com valor por ação, data-com, data ex e data de pagamento.
    *
    * Use para calcular dividend yield, montar calendários de proventos e registrar
    * proventos em carteiras.

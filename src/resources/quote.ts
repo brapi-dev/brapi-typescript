@@ -230,7 +230,8 @@ export interface DividendsData {
   stockDividends: Array<DividendsData.StockDividend>;
 
   /**
-   * Direitos de subscrição.
+   * Reservado para direitos de subscrição. Hoje vem sempre vazio: a brapi ainda não
+   * traz esses eventos.
    */
   subscriptions: Array<unknown>;
 }
