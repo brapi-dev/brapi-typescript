@@ -1,5 +1,37 @@
 # Changelog
 
+## [1.14.0](https://github.com/brapi-dev/brapi-typescript/compare/v1.13.1...v1.14.0) (2026-12-04)
+
+
+### Features
+
+* **api:** add ROIC and EV/EBIT computed from stored indicators ([faf6826](https://github.com/brapi-dev/brapi-typescript/commit/faf6826344e104d0d561c810905e367673532502))
+* **api:** B3 trading calendar, market status and technical indicators ([c6b017e](https://github.com/brapi-dev/brapi-typescript/commit/c6b017e5c627b91b7c64d9a4fd68b27b4a6ba94b))
+* **api:** one-time Pro trial requests for free accounts ([25b19d4](https://github.com/brapi-dev/brapi-typescript/commit/25b19d4c1077848f09812ac4abdcf91c8a9c8bbe))
+* **bulk:** full-history files for yearly Pro and Business ([e982d2d](https://github.com/brapi-dev/brapi-typescript/commit/e982d2da7b5f3dacd1571cd14e7f14f6a5228b0e))
+* **bulk:** list the full-history file endpoints in the API spec ([d69d502](https://github.com/brapi-dev/brapi-typescript/commit/d69d50250b1a4948905fa71d11b1e0d88f6a7150))
+* **cash-flow:** CAPEX from CVM investing line names ([bef8326](https://github.com/brapi-dev/brapi-typescript/commit/bef83266d82029f0f053bcf86aee7a17397a9511))
+* **dividends:** return B3 subscription rights in dividends subscriptions ([f1a2237](https://github.com/brapi-dev/brapi-typescript/commit/f1a223702c91ed2b21b981e86a758e4ccc8748d9))
+* **indexes:** IFIX and B3 index daily history from B3 ([5dea56d](https://github.com/brapi-dev/brapi-typescript/commit/5dea56d3d67e424af89b228d42ed486e9aeb472b))
+* **plans:** put the Business plan on sale ([81f6300](https://github.com/brapi-dev/brapi-typescript/commit/81f6300d9b2fd397339c9a9de074eed17ce47a66))
+
+
+### Bug Fixes
+
+* **api:** add the missing fields to the related news example ([b3437e0](https://github.com/brapi-dev/brapi-typescript/commit/b3437e0affde516d9884fa3423443dfc8228a658))
+* **api:** report price history for delisted tickers in coverage ([297c84f](https://github.com/brapi-dev/brapi-typescript/commit/297c84f0ea3b8a1794f10c5decccca43b832200d))
+
+
+### Chores
+
+* **package:** add npm keywords ([#26](https://github.com/brapi-dev/brapi-typescript/issues/26)) ([c203a4b](https://github.com/brapi-dev/brapi-typescript/commit/c203a4b86fe02db96ddfd47557b120662d801352))
+
+
+### Documentation
+
+* **api:** say that dividends subscriptions is always empty ([71caa3b](https://github.com/brapi-dev/brapi-typescript/commit/71caa3bc0e2f841c5bdea0c391b2f8cc44569d53))
+* **api:** say when the PTAX stops and that updatedAtDate is UTC ([763280e](https://github.com/brapi-dev/brapi-typescript/commit/763280e14aa4eef356e1a9a3972101cb1ff2c6bb))
+
 ## [1.13.1](https://github.com/brapi-dev/brapi-typescript/compare/v1.13.0...v1.13.1) (2026-11-26)
 
 
