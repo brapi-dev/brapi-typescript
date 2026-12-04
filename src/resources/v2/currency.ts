@@ -12,6 +12,12 @@ export class Currency extends APIResource {
    * Cotação atual de pares de moedas, com preço de compra, preço de venda, máxima,
    * mínima e variação do dia. Os pares cobertos pelo Banco Central usam a PTAX.
    *
+   * A PTAX tem boletins em dias úteis, das 10h até o fechamento, perto das 13h
+   * (horário de Brasília). Depois do fechamento, o valor fica igual até o primeiro
+   * boletim do próximo dia útil. Por isso, ele pode ser diferente do fechamento do
+   * dólar comercial das 17h. A variação compara com o fechamento do dia útil
+   * anterior.
+   *
    * Use para converter valores, mostrar o dólar do dia e atualizar planilhas.
    *
    * Informe os pares em `currency` no formato `ORIGEM-DESTINO`, como
@@ -126,6 +132,9 @@ export namespace CurrencyRetrieveResponse {
 
     toCurrency: string;
 
+    /**
+     * Data e hora do último boletim, em UTC (AAAA-MM-DD HH:MM:SS).
+     */
     updatedAtDate: string;
 
     updatedAtTimestamp: string;
