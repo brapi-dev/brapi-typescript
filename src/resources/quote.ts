@@ -632,6 +632,23 @@ export interface FinancialDataEntry {
   updatedAt: string | null;
 
   /**
+   * Dívida líquida/EBITDA: dívida bruta − caixa e aplicações de curto prazo,
+   * dividida pelo EBITDA dos últimos 4 trimestres. Negativo quando o caixa supera a
+   * dívida. `null` para bancos e seguradoras, sem algum dado, com EBITDA zero ou
+   * negativo, ou, nos valores atuais, quando o último balanço tem mais de 16 meses.
+   */
+  netDebtToEbitda?: number | null;
+
+  /**
+   * Dívida líquida/PL: dívida bruta − caixa e aplicações de curto prazo, dividida
+   * pelo patrimônio líquido do mesmo balanço. Negativo quando o caixa supera a
+   * dívida. `null` para bancos e seguradoras, sem algum dado, com patrimônio líquido
+   * zero ou negativo, ou, nos valores atuais, quando o último balanço tem mais de 16
+   * meses.
+   */
+  netDebtToEquity?: number | null;
+
+  /**
    * ROIC: EBIT dos últimos 4 trimestres × (1 − 34%), dividido por patrimônio
    * líquido + dívida bruta − caixa e aplicações de curto prazo. `null` para bancos e
    * seguradoras, sem algum dado, com capital investido zero ou negativo, ou, nos
