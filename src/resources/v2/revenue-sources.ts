@@ -14,10 +14,10 @@ export class RevenueSources extends APIResource {
    * ano anterior e o link do documento. `activities` soma os segmentos por
    * atividade, com a parte de cada uma na soma dos segmentos.
    *
-   * Para fundos com carteira mensal na CVM, `lookThrough` mostra a exposição às
-   * atividades pela carteira mais recente: o peso de cada ação, BDR ou FII na
-   * carteira vezes a parte de cada atividade na receita da empresa. ETFs não
-   * entregam essa carteira à CVM, então `lookThrough` vem `null` para eles.
+   * Para fundos e ETFs com carteira mensal na CVM, `lookThrough` mostra a exposição
+   * às atividades pela carteira mais recente: o peso de cada ação, BDR ou FII na
+   * carteira vezes a parte de cada atividade na receita da empresa. Vem `null`
+   * quando o fundo não tem carteira na CVM.
    *
    * Com `period=quarterly`, `quarters` traz cada trimestre das empresas da B3: a
    * receita acumulada no ano por segmento e, em `quarterValue`, a receita dos 3
@@ -127,8 +127,9 @@ export namespace RevenueSourceRetrieveResponse {
     issuerCode: string | null;
 
     /**
-     * Só para fundos com carteira mensal na CVM: exposição da carteira às atividades
-     * das empresas, FIIs e BDRs que o fundo tem. `null` para ETFs.
+     * Só para fundos e ETFs com carteira mensal na CVM: exposição da carteira às
+     * atividades das empresas, FIIs e BDRs que o fundo tem. `null` quando o fundo não
+     * tem carteira na CVM.
      */
     lookThrough: Result.LookThrough | null;
 
@@ -161,8 +162,9 @@ export namespace RevenueSourceRetrieveResponse {
 
   export namespace Result {
     /**
-     * Só para fundos com carteira mensal na CVM: exposição da carteira às atividades
-     * das empresas, FIIs e BDRs que o fundo tem. `null` para ETFs.
+     * Só para fundos e ETFs com carteira mensal na CVM: exposição da carteira às
+     * atividades das empresas, FIIs e BDRs que o fundo tem. `null` quando o fundo não
+     * tem carteira na CVM.
      */
     export interface LookThrough {
       /**
