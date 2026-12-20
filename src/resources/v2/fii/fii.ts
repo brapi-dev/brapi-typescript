@@ -111,6 +111,10 @@ export class Fii extends APIResource {
    * `label` é RENDIMENTO ou AMORTIZAÇÃO. Amortização devolve capital e reduz o valor
    * patrimonial da cota. Não some as duas para calcular yield.
    *
+   * Desdobramentos, grupamentos, bonificações e subscrições de cotas não estão nesta
+   * rota. Use `/api/quote/{tickers}?dividends=true`: `dividendsData.stockDividends`
+   * e `dividendsData.subscriptions` também trazem FIIs.
+   *
    * Os dados vêm dos informes mensais da CVM e de comunicados dos administradores.
    * Quando a fonte não tem as datas reais, `paymentDate` e `lastDatePrior` recebem a
    * data de referência do informe mensal, e `remarks` indica a origem. A data
