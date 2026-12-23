@@ -412,6 +412,10 @@ export class Stocks extends APIResource {
    * BDR representa. Em AAPL34, `0.05` indica que 20 BDRs equivalem a 1 ação. Vem
    * `null` nos outros ativos e nos BDRs sem paridade confirmada.
    *
+   * `b3Classification` é a classificação setorial da B3, em português: setor
+   * econômico (`sector`), subsetor (`subsector`) e segmento (`segment`). Vem `null`
+   * em empresas sem classificação na B3.
+   *
    * Esses dados quase não mudam. Guarde a resposta e consulte de novo poucas vezes.
    *
    * @example
@@ -1577,6 +1581,12 @@ export namespace StockScreenerResponse {
     assetType: 'stock' | 'fund' | 'bdr' | null;
 
     /**
+     * Classificação setorial da B3, em português. Vem `null` em fundos, ETFs e
+     * empresas sem classificação na B3.
+     */
+    b3Classification: Result.B3Classification | null;
+
+    /**
      * Quantidade de ações (ou de ADRs ou cotas de ETF) que um BDR representa. Em
      * AAPL34, `0.05` indica que 20 BDRs equivalem a 1 ação. Vem `null` nos outros
      * ativos e nos BDRs sem paridade confirmada.
@@ -1666,6 +1676,27 @@ export namespace StockScreenerResponse {
   }
 
   export namespace Result {
+    /**
+     * Classificação setorial da B3, em português. Vem `null` em fundos, ETFs e
+     * empresas sem classificação na B3.
+     */
+    export interface B3Classification {
+      /**
+       * Setor econômico.
+       */
+      sector: string;
+
+      /**
+       * Segmento.
+       */
+      segment: string;
+
+      /**
+       * Subsetor.
+       */
+      subsector: string;
+    }
+
     /**
      * Indicadores do ativo. As chaves do plano Pro não vêm no plano Startup.
      */

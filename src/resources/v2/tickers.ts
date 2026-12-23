@@ -201,6 +201,12 @@ export namespace TickerListResponse {
     assetType: 'stock' | 'fund' | 'bdr' | null;
 
     /**
+     * Classificação setorial da B3, em português. Vem `null` em fundos, ETFs e
+     * empresas sem classificação na B3.
+     */
+    b3Classification: Result.B3Classification | null;
+
+    /**
      * Quantidade de ações (ou de ADRs ou cotas de ETF) que um BDR representa. Em
      * AAPL34, `0.05` indica que 20 BDRs equivalem a 1 ação. Vem `null` nos outros
      * ativos e nos BDRs sem paridade confirmada.
@@ -279,6 +285,27 @@ export namespace TickerListResponse {
   }
 
   export namespace Result {
+    /**
+     * Classificação setorial da B3, em português. Vem `null` em fundos, ETFs e
+     * empresas sem classificação na B3.
+     */
+    export interface B3Classification {
+      /**
+       * Setor econômico.
+       */
+      sector: string;
+
+      /**
+       * Segmento.
+       */
+      segment: string;
+
+      /**
+       * Subsetor.
+       */
+      subsector: string;
+    }
+
     export interface Quote {
       /**
        * Variação no dia, em porcentagem.
