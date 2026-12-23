@@ -10,7 +10,7 @@ const client = new Brapi({
 describe('resource analytics', () => {
   test('retrieve: only required params', async () => {
     const responsePromise = client.v2.options.analytics.retrieve({
-      expirationDate: '2026-12-18',
+      expirationDate: '2027-12-17',
       underlying: 'PETR4',
     });
     const rawResponse = await responsePromise.asResponse();
@@ -24,9 +24,9 @@ describe('resource analytics', () => {
 
   test('retrieve: required and optional params', async () => {
     const response = await client.v2.options.analytics.retrieve({
-      expirationDate: '2026-12-18',
+      expirationDate: '2027-12-17',
       underlying: 'PETR4',
-      date: '2026-06-01',
+      date: '2026-12-22',
       limit: 50,
       maxStrike: 0,
       minStrike: 0,
@@ -36,8 +36,8 @@ describe('resource analytics', () => {
 
   test('history: only required params', async () => {
     const responsePromise = client.v2.options.analytics.history({
-      expirationDate: '2026-12-18',
-      symbol: 'PETRF783',
+      expirationDate: '2027-12-17',
+      symbol: 'PETRX550',
     });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
@@ -50,12 +50,12 @@ describe('resource analytics', () => {
 
   test('history: required and optional params', async () => {
     const response = await client.v2.options.analytics.history({
-      expirationDate: '2026-12-18',
-      symbol: 'PETRF783',
-      endDate: '2026-06-01',
+      expirationDate: '2027-12-17',
+      symbol: 'PETRX550',
+      endDate: '2026-12-22',
       sortOrder: 'asc',
-      startDate: '2026-05-01',
-      strike: 7.29,
+      startDate: '2026-12-01',
+      strike: 50.59,
     });
   });
 });

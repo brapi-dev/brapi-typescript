@@ -10,8 +10,8 @@ const client = new Brapi({
 describe('resource options', () => {
   test('chain: only required params', async () => {
     const responsePromise = client.v2.futures.options.chain({
-      expirationDate: '2027-08-31',
-      underlying: 'BGI',
+      expirationDate: '2027-09-15',
+      underlying: 'CCM',
     });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
@@ -24,8 +24,8 @@ describe('resource options', () => {
 
   test('chain: required and optional params', async () => {
     const response = await client.v2.futures.options.chain({
-      expirationDate: '2027-08-31',
-      underlying: 'BGI',
+      expirationDate: '2027-09-15',
+      underlying: 'CCM',
       date: 'date',
       maxStrike: 0,
       minStrike: 0,
@@ -34,7 +34,7 @@ describe('resource options', () => {
   });
 
   test('expirations: only required params', async () => {
-    const responsePromise = client.v2.futures.options.expirations({ underlying: 'BGI' });
+    const responsePromise = client.v2.futures.options.expirations({ underlying: 'CCM' });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
     const response = await responsePromise;
@@ -46,13 +46,13 @@ describe('resource options', () => {
 
   test('expirations: required and optional params', async () => {
     const response = await client.v2.futures.options.expirations({
-      underlying: 'BGI',
+      underlying: 'CCM',
       includeExpired: 'true',
     });
   });
 
   test('historical: only required params', async () => {
-    const responsePromise = client.v2.futures.options.historical({ symbol: 'BGIM26C028000' });
+    const responsePromise = client.v2.futures.options.historical({ symbol: 'CCMU27P006200' });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
     const response = await responsePromise;
@@ -64,17 +64,17 @@ describe('resource options', () => {
 
   test('historical: required and optional params', async () => {
     const response = await client.v2.futures.options.historical({
-      symbol: 'BGIM26C028000',
-      endDate: '2026-06-01',
+      symbol: 'CCMU27P006200',
+      endDate: '2026-12-21',
       sortOrder: 'asc',
-      startDate: '2026-05-01',
+      startDate: '2026-12-01',
     });
   });
 
   test('strikes: only required params', async () => {
     const responsePromise = client.v2.futures.options.strikes({
-      expirationDate: '2027-08-31',
-      underlying: 'BGI',
+      expirationDate: '2027-09-15',
+      underlying: 'CCM',
     });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
@@ -87,8 +87,8 @@ describe('resource options', () => {
 
   test('strikes: required and optional params', async () => {
     const response = await client.v2.futures.options.strikes({
-      expirationDate: '2027-08-31',
-      underlying: 'BGI',
+      expirationDate: '2027-09-15',
+      underlying: 'CCM',
       side: 'call',
     });
   });

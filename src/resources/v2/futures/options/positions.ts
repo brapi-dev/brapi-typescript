@@ -33,8 +33,8 @@ export class Positions extends APIResource {
    * ```ts
    * const position =
    *   await client.v2.futures.options.positions.retrieve({
-   *     expirationDate: '2027-08-31',
-   *     underlying: 'BGI',
+   *     expirationDate: '2027-09-15',
+   *     underlying: 'CCM',
    *   });
    * ```
    */
@@ -57,7 +57,7 @@ export class Positions extends APIResource {
    * ```ts
    * const response =
    *   await client.v2.futures.options.positions.history({
-   *     symbol: 'BGIM26C028000',
+   *     symbol: 'CCMU27P006200',
    *   });
    * ```
    */
@@ -401,7 +401,7 @@ export interface PositionRetrieveParams {
   expirationDate: string;
 
   /**
-   * Código do ativo do futuro. Ex.: `BGI`.
+   * Código do ativo do futuro. Ex.: `CCM`.
    */
   underlying: string;
 
