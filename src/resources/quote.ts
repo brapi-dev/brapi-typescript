@@ -1181,7 +1181,8 @@ export namespace QuoteListResponse {
     subsector: string | null;
 
     /**
-     * Subtipo do ativo: stock, unit, fii, etf, fi-infra, fi-agro, fip, fidc ou bdr.
+     * Subtipo do ativo: stock, unit, fii, etf, fi-infra, fi-agro, fip, fidc, bdr ou
+     * warrant (bônus de subscrição).
      */
     subType: string | null;
 
@@ -1284,9 +1285,10 @@ export interface QuoteListParams {
   subsector?: string;
 
   /**
-   * Subtipo do ativo: stock, unit, fii, etf, fi-infra, fi-agro, fip, fidc ou bdr.
+   * Subtipo do ativo: stock, unit, fii, etf, fi-infra, fi-agro, fip, fidc, bdr ou
+   * warrant (bônus de subscrição).
    */
-  subType?: 'stock' | 'unit' | 'fii' | 'etf' | 'fi-infra' | 'fi-agro' | 'fip' | 'fidc' | 'bdr';
+  subType?: 'stock' | 'unit' | 'fii' | 'etf' | 'fi-infra' | 'fi-agro' | 'fip' | 'fidc' | 'bdr' | 'warrant';
 
   /**
    * Tipo do ativo.

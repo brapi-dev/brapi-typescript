@@ -2283,9 +2283,21 @@ export namespace FundScreenerResponse {
     subsector: string | null;
 
     /**
-     * Subtipo do ativo: stock, unit, fii, etf, fi-infra, fi-agro, fip, fidc ou bdr.
+     * Subtipo do ativo: stock, unit, fii, etf, fi-infra, fi-agro, fip, fidc, bdr ou
+     * warrant (bônus de subscrição).
      */
-    subType: 'stock' | 'unit' | 'fii' | 'etf' | 'fi-infra' | 'fi-agro' | 'fip' | 'fidc' | 'bdr' | null;
+    subType:
+      | 'stock'
+      | 'unit'
+      | 'fii'
+      | 'etf'
+      | 'fi-infra'
+      | 'fi-agro'
+      | 'fip'
+      | 'fidc'
+      | 'bdr'
+      | 'warrant'
+      | null;
 
     /**
      * Ticker do ativo.
