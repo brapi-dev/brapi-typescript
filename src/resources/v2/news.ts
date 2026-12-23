@@ -524,6 +524,13 @@ export interface NewsListParams {
    * ISO 8601. Sem fuso, vale o horário de Brasília.
    */
   to?: string;
+
+  /**
+   * Notícias novas ou alteradas a partir desta data ou data e hora ISO 8601, pelo
+   * campo `updatedAt`. Use para sincronizar sem reler o que não mudou. Sem fuso,
+   * vale o horário de Brasília.
+   */
+  updatedSince?: string;
 }
 
 export interface NewsMarketParams {
@@ -590,6 +597,13 @@ export interface NewsMarketParams {
    * ISO 8601. Sem fuso, vale o horário de Brasília.
    */
   to?: string;
+
+  /**
+   * Notícias novas ou alteradas a partir desta data ou data e hora ISO 8601, pelo
+   * campo `updatedAt`. Use para sincronizar sem reler o que não mudou. Sem fuso,
+   * vale o horário de Brasília.
+   */
+  updatedSince?: string;
 }
 
 export declare namespace News {
