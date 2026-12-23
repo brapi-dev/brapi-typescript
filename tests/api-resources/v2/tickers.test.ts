@@ -24,6 +24,7 @@ describe('resource tickers', () => {
     await expect(
       client.v2.tickers.list(
         {
+          isin: 'BRPETRACNPR6',
           limit: 20,
           page: 1,
           search: 'PETR',

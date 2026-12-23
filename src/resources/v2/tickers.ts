@@ -9,14 +9,14 @@ import { RequestOptions } from '../../internal/request-options';
  */
 export class Tickers extends APIResource {
   /**
-   * Lista de tickers brasileiros com nome, tipo, setor, logo e um resumo da cotação:
-   * ações, FIIs, ETFs, BDRs e units. Os índices vêm em `indexes`.
+   * Lista de tickers brasileiros com ISIN, nome, tipo, setor, logo e um resumo da
+   * cotação: ações, FIIs, ETFs, BDRs e units. Os índices vêm em `indexes`.
    *
    * Use para busca, autocomplete, validação de tickers e screeners.
    *
-   * `search` busca por parte do ticker, do nome da empresa ou de um ticker antigo. O
-   * filtro `type` aceita `stock`, `fund` e `bdr`. `facets` lista os valores aceitos
-   * nos filtros.
+   * `search` busca por parte do ticker, do nome da empresa ou de um ticker antigo.
+   * `isin` busca pelo código ISIN completo. O filtro `type` aceita `stock`, `fund` e
+   * `bdr`. `facets` lista os valores aceitos nos filtros.
    *
    * A lista não tem opções, futuros, Tesouro Direto, criptomoedas, câmbio nem
    * indicadores econômicos. Esses dados têm endpoints próprios.
@@ -214,6 +214,12 @@ export namespace TickerListResponse {
      * `true` quando o ativo está em negociação.
      */
     isActive: boolean;
+
+    /**
+     * Código ISIN. O ticker fracionário tem o mesmo ISIN do lote padrão. Pode ser
+     * nulo, por exemplo em ETFs de renda fixa.
+     */
+    isin: string | null;
 
     /**
      * URL do logo.
@@ -471,6 +477,11 @@ export namespace TickerResolveResponse {
 }
 
 export interface TickerListParams {
+  /**
+   * Código ISIN completo. Traz os tickers com esse ISIN, inclusive o fracionário.
+   */
+  isin?: string;
+
   /**
    * Itens por página. Máximo: 2000.
    */
