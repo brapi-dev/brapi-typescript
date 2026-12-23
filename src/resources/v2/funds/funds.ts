@@ -2245,6 +2245,12 @@ export namespace FundScreenerResponse {
     isActive: boolean;
 
     /**
+     * Código ISIN. O ticker fracionário tem o mesmo ISIN do lote padrão. Pode ser
+     * nulo, por exemplo em ETFs de renda fixa.
+     */
+    isin: string | null;
+
+    /**
      * URL do logo.
      */
     logoUrl: string | null;
