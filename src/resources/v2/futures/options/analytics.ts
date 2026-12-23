@@ -40,8 +40,8 @@ export class Analytics extends APIResource {
    * ```ts
    * const analytics =
    *   await client.v2.futures.options.analytics.retrieve({
-   *     expirationDate: '2027-08-31',
-   *     underlying: 'BGI',
+   *     expirationDate: '2027-09-15',
+   *     underlying: 'CCM',
    *   });
    * ```
    */
@@ -65,7 +65,7 @@ export class Analytics extends APIResource {
    * ```ts
    * const response =
    *   await client.v2.futures.options.analytics.history({
-   *     symbol: 'BGIM26C028000',
+   *     symbol: 'CCMU27P006200',
    *   });
    * ```
    */
@@ -424,7 +424,7 @@ export interface AnalyticsRetrieveParams {
   expirationDate: string;
 
   /**
-   * Código do ativo do futuro. Ex.: `BGI`.
+   * Código do ativo do futuro. Ex.: `CCM`.
    */
   underlying: string;
 
