@@ -408,6 +408,10 @@ export class Stocks extends APIResource {
    * Use para páginas de empresa, filtros por setor e cadastro de ativos em
    * carteiras.
    *
+   * Em BDRs, `bdrRatio` é a quantidade de ações (ou de ADRs ou cotas de ETF) que um
+   * BDR representa. Em AAPL34, `0.05` indica que 20 BDRs equivalem a 1 ação. Vem
+   * `null` nos outros ativos e nos BDRs sem paridade confirmada.
+   *
    * Esses dados quase não mudam. Guarde a resposta e consulte de novo poucas vezes.
    *
    * @example
@@ -1571,6 +1575,13 @@ export namespace StockScreenerResponse {
      * Tipo do ativo.
      */
     assetType: 'stock' | 'fund' | 'bdr' | null;
+
+    /**
+     * Quantidade de ações (ou de ADRs ou cotas de ETF) que um BDR representa. Em
+     * AAPL34, `0.05` indica que 20 BDRs equivalem a 1 ação. Vem `null` nos outros
+     * ativos e nos BDRs sem paridade confirmada.
+     */
+    bdrRatio: number | null;
 
     /**
      * Moeda.

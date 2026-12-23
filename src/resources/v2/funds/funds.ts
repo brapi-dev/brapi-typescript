@@ -2228,6 +2228,13 @@ export namespace FundScreenerResponse {
     assetType: 'stock' | 'fund' | 'bdr' | null;
 
     /**
+     * Quantidade de ações (ou de ADRs ou cotas de ETF) que um BDR representa. Em
+     * AAPL34, `0.05` indica que 20 BDRs equivalem a 1 ação. Vem `null` nos outros
+     * ativos e nos BDRs sem paridade confirmada.
+     */
+    bdrRatio: number | null;
+
+    /**
      * Moeda.
      */
     currency: 'BRL';
