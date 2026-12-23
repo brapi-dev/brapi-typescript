@@ -607,6 +607,18 @@ export class Stocks extends APIResource {
    * Múltiplos que usam o preço mudam a cada pregão. Múltiplos que usam só o balanço
    * mudam quando a empresa publica um novo resultado.
    *
+   * Em `mode=current`, `marketCap`, P/L, P/VP e os múltiplos de EV usam o último
+   * fechamento diário carregado, e não a cotação do momento. O fechamento de um
+   * pregão entra na manhã do dia seguinte, por volta das 6h. Para saber o preço
+   * usado, divida `marketCap` por `sharesOutstanding`. Em units, como TAEE11,
+   * `marketCap`, P/L e P/VP usam a cotação mais recente.
+   *
+   * `dividendYield` usa a cotação mais recente. Ele soma os proventos em dinheiro
+   * com data-com nos últimos 365 dias e divide pelo preço. Proventos já declarados e
+   * ainda não pagos entram na soma. Proventos com data-com futura não entram. O
+   * valor é uma fração com 4 casas: `0.1247` é 12,47%. Ele vem `null` quando não
+   * houve provento no período.
+   *
    * `enterpriseValue` é o valor de mercado + dívida bruta − caixa e aplicações de
    * curto prazo. `enterpriseToEbit` (EV/EBIT) divide esse valor pelo EBIT dos
    * últimos 4 trimestres. Ele vem `null` para bancos e seguradoras, quando o valor
