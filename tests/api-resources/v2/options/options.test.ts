@@ -9,7 +9,7 @@ const client = new Brapi({
 
 describe('resource options', () => {
   test('chain: only required params', async () => {
-    const responsePromise = client.v2.options.chain({ expirationDate: '2026-12-18', underlying: 'PETR4' });
+    const responsePromise = client.v2.options.chain({ expirationDate: '2027-12-17', underlying: 'PETR4' });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
     const response = await responsePromise;
@@ -21,9 +21,9 @@ describe('resource options', () => {
 
   test('chain: required and optional params', async () => {
     const response = await client.v2.options.chain({
-      expirationDate: '2026-12-18',
+      expirationDate: '2027-12-17',
       underlying: 'PETR4',
-      date: '2026-06-01',
+      date: '2026-12-22',
       maxStrike: 0,
       minStrike: 0,
       side: 'call',
@@ -47,8 +47,8 @@ describe('resource options', () => {
 
   test('historical: only required params', async () => {
     const responsePromise = client.v2.options.historical({
-      expirationDate: '2026-12-18',
-      symbol: 'PETRF783',
+      expirationDate: '2027-12-17',
+      symbol: 'PETRX550',
     });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
@@ -61,12 +61,12 @@ describe('resource options', () => {
 
   test('historical: required and optional params', async () => {
     const response = await client.v2.options.historical({
-      expirationDate: '2026-12-18',
-      symbol: 'PETRF783',
-      endDate: '2026-06-01',
+      expirationDate: '2027-12-17',
+      symbol: 'PETRX550',
+      endDate: '2026-12-22',
       sortOrder: 'asc',
-      startDate: '2026-05-01',
-      strike: 7.29,
+      startDate: '2026-12-01',
+      strike: 50.59,
     });
   });
 
@@ -86,7 +86,7 @@ describe('resource options', () => {
   });
 
   test('strikes: only required params', async () => {
-    const responsePromise = client.v2.options.strikes({ expirationDate: '2026-12-18', underlying: 'PETR4' });
+    const responsePromise = client.v2.options.strikes({ expirationDate: '2027-12-17', underlying: 'PETR4' });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
     const response = await responsePromise;
@@ -98,7 +98,7 @@ describe('resource options', () => {
 
   test('strikes: required and optional params', async () => {
     const response = await client.v2.options.strikes({
-      expirationDate: '2026-12-18',
+      expirationDate: '2027-12-17',
       underlying: 'PETR4',
       side: 'call',
     });

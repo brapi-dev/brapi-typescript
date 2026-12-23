@@ -10,8 +10,8 @@ const client = new Brapi({
 describe('resource positions', () => {
   test('retrieve: only required params', async () => {
     const responsePromise = client.v2.futures.options.positions.retrieve({
-      expirationDate: '2027-08-31',
-      underlying: 'BGI',
+      expirationDate: '2027-09-15',
+      underlying: 'CCM',
     });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
@@ -24,8 +24,8 @@ describe('resource positions', () => {
 
   test('retrieve: required and optional params', async () => {
     const response = await client.v2.futures.options.positions.retrieve({
-      expirationDate: '2027-08-31',
-      underlying: 'BGI',
+      expirationDate: '2027-09-15',
+      underlying: 'CCM',
       date: 'date',
       maxStrike: 0,
       minStrike: 0,
@@ -34,7 +34,7 @@ describe('resource positions', () => {
   });
 
   test('history: only required params', async () => {
-    const responsePromise = client.v2.futures.options.positions.history({ symbol: 'BGIM26C028000' });
+    const responsePromise = client.v2.futures.options.positions.history({ symbol: 'CCMU27P006200' });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
     const response = await responsePromise;
@@ -46,10 +46,10 @@ describe('resource positions', () => {
 
   test('history: required and optional params', async () => {
     const response = await client.v2.futures.options.positions.history({
-      symbol: 'BGIM26C028000',
-      endDate: '2026-06-01',
+      symbol: 'CCMU27P006200',
+      endDate: '2026-12-21',
       sortOrder: 'asc',
-      startDate: '2026-05-01',
+      startDate: '2026-12-01',
     });
   });
 });
