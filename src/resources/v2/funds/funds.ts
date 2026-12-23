@@ -586,6 +586,10 @@ export namespace FundListResponse {
      */
     rawNavPerShare: number | null;
 
+    /**
+     * Situação do fundo no cadastro da CVM. Um fundo encerrado aparece como
+     * `Cancelado`.
+     */
     status: string | null;
 
     symbol: string | null;
@@ -2596,7 +2600,9 @@ export interface FundListParams {
   sortOrder?: 'asc' | 'desc';
 
   /**
-   * Situação do fundo no cadastro.
+   * Situação do fundo no cadastro da CVM: `Em Funcionamento Normal`,
+   * `Fase Pré-Operacional`, `Em Liquidação` ou `Cancelado`. Um fundo encerrado
+   * aparece como `Cancelado`.
    */
   status?: string;
 
