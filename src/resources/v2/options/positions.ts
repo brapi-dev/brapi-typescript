@@ -34,7 +34,7 @@ export class Positions extends APIResource {
    * @example
    * ```ts
    * const position = await client.v2.options.positions.retrieve(
-   *   { expirationDate: '2026-12-18', underlying: 'PETR4' },
+   *   { expirationDate: '2027-12-17', underlying: 'PETR4' },
    * );
    * ```
    */
@@ -57,8 +57,8 @@ export class Positions extends APIResource {
    * @example
    * ```ts
    * const response = await client.v2.options.positions.history({
-   *   expirationDate: '2026-12-18',
-   *   symbol: 'PETRF783',
+   *   expirationDate: '2027-12-17',
+   *   symbol: 'PETRX550',
    * });
    * ```
    */
@@ -220,7 +220,7 @@ export namespace PositionRetrieveResponse {
     strike: number | null;
 
     /**
-     * Código da série de opção. Ex.: PETRF783.
+     * Código da série de opção. Ex.: PETRX550.
      */
     symbol: string;
 

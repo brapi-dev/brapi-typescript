@@ -48,7 +48,7 @@ export class Options extends APIResource {
    * @example
    * ```ts
    * const response = await client.v2.options.chain({
-   *   expirationDate: '2026-12-18',
+   *   expirationDate: '2027-12-17',
    *   underlying: 'PETR4',
    * });
    * ```
@@ -101,8 +101,8 @@ export class Options extends APIResource {
    * @example
    * ```ts
    * const response = await client.v2.options.historical({
-   *   expirationDate: '2026-12-18',
-   *   symbol: 'PETRF783',
+   *   expirationDate: '2027-12-17',
+   *   symbol: 'PETRX550',
    * });
    * ```
    */
@@ -159,7 +159,7 @@ export class Options extends APIResource {
    * @example
    * ```ts
    * const response = await client.v2.options.strikes({
-   *   expirationDate: '2026-12-18',
+   *   expirationDate: '2027-12-17',
    *   underlying: 'PETR4',
    * });
    * ```
@@ -213,7 +213,7 @@ export interface OptionSeries {
   strike: number | null;
 
   /**
-   * Código da série de opção. Ex.: PETRF783.
+   * Código da série de opção. Ex.: PETRX550.
    */
   symbol: string;
 
@@ -371,7 +371,7 @@ export namespace OptionChainResponse {
     strike: number | null;
 
     /**
-     * Código da série de opção. Ex.: PETRF783.
+     * Código da série de opção. Ex.: PETRX550.
      */
     symbol: string;
 

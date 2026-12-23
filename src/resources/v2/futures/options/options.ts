@@ -44,8 +44,8 @@ export class Options extends APIResource {
    * @example
    * ```ts
    * const response = await client.v2.futures.options.chain({
-   *   expirationDate: '2027-08-31',
-   *   underlying: 'BGI',
+   *   expirationDate: '2027-09-15',
+   *   underlying: 'CCM',
    * });
    * ```
    */
@@ -72,7 +72,7 @@ export class Options extends APIResource {
    * ```ts
    * const response =
    *   await client.v2.futures.options.expirations({
-   *     underlying: 'BGI',
+   *     underlying: 'CCM',
    *   });
    * ```
    */
@@ -101,7 +101,7 @@ export class Options extends APIResource {
    * @example
    * ```ts
    * const response = await client.v2.futures.options.historical(
-   *   { symbol: 'BGIM26C028000' },
+   *   { symbol: 'CCMU27P006200' },
    * );
    * ```
    */
@@ -124,8 +124,8 @@ export class Options extends APIResource {
    * @example
    * ```ts
    * const response = await client.v2.futures.options.strikes({
-   *   expirationDate: '2027-08-31',
-   *   underlying: 'BGI',
+   *   expirationDate: '2027-09-15',
+   *   underlying: 'CCM',
    * });
    * ```
    */
@@ -526,7 +526,7 @@ export interface OptionChainParams {
   expirationDate: string;
 
   /**
-   * Código do ativo do futuro. Ex.: `BGI`.
+   * Código do ativo do futuro. Ex.: `CCM`.
    */
   underlying: string;
 
@@ -553,7 +553,7 @@ export interface OptionChainParams {
 
 export interface OptionExpirationsParams {
   /**
-   * Código do ativo do futuro. Ex.: `BGI`, `ICF`.
+   * Código do ativo do futuro. Ex.: `CCM`, `ICF`.
    */
   underlying: string;
 
@@ -594,7 +594,7 @@ export interface OptionStrikesParams {
   expirationDate: string;
 
   /**
-   * Código do ativo do futuro. Ex.: `BGI`.
+   * Código do ativo do futuro. Ex.: `CCM`.
    */
   underlying: string;
 
