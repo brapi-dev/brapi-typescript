@@ -72,8 +72,10 @@ export class Tickers extends APIResource {
   /**
    * Mudanças de ticker, com o ticker antigo, o novo, o atual e a data efetiva.
    *
-   * Conversões de ações incluem `conversionRatio`, a quantidade de ações novas por
-   * ação antiga. O histórico de cada classe permanece separado.
+   * `conversionRatio` traz a quantidade de ações ou cotas novas para cada antiga. O
+   * valor é 1 quando só o código mudou, e o campo não aparece quando a proporção não
+   * foi confirmada. Nas conversões de ações, o histórico de cada classe permanece
+   * separado.
    *
    * Use para explicar por que um ticker antigo leva a outro e para corrigir séries
    * salvas com o ticker antigo.
@@ -109,8 +111,9 @@ export class Tickers extends APIResource {
    * renome conhecido e `unknown` quando o ticker não está na lista de tickers da
    * brapi.
    *
-   * Conversões também retornam `renamed`. `conversionRatio` informa a quantidade de
-   * ações novas por ação antiga. Use o ticker original para consultar seu histórico.
+   * Conversões também retornam `renamed`. Nelas, use o ticker original para
+   * consultar o histórico. `conversionRatio` informa a quantidade de ações ou cotas
+   * novas para cada antiga, e é 1 quando só o código mudou.
    *
    * Para saber quais dados existem para cada ticker, use a
    * [cobertura por ticker](https://brapi.dev/docs/tickers/cobertura).
@@ -500,8 +503,8 @@ export namespace TickerRenamesResponse {
     oldSymbol: string;
 
     /**
-     * Quantidade de ações novas por ação antiga. Presente quando houve conversão de
-     * ações.
+     * Quantidade de ações ou cotas novas para cada antiga. É 1 quando só o código
+     * mudou. Ausente quando a proporção não foi confirmada.
      */
     conversionRatio?: number;
   }
@@ -550,8 +553,8 @@ export namespace TickerResolveResponse {
     symbol: string;
 
     /**
-     * Quantidade de ações novas por ação antiga. Presente quando houve conversão de
-     * ações.
+     * Quantidade de ações ou cotas novas para cada antiga. É 1 quando só o código
+     * mudou. Ausente quando a proporção não foi confirmada.
      */
     conversionRatio?: number;
   }
