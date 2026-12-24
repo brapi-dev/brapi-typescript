@@ -632,6 +632,12 @@ export interface FinancialDataEntry {
   updatedAt: string | null;
 
   /**
+   * Fim do último trimestre incluído nos valores de 12 meses, em AAAA-MM-DD. É
+   * também a data do balanço usado. Nas séries históricas, é a data de cada período.
+   */
+  endDate?: string | null;
+
+  /**
    * Dívida líquida/EBITDA: dívida bruta − caixa e aplicações de curto prazo,
    * dividida pelo EBITDA dos últimos 4 trimestres. Negativo quando o caixa supera a
    * dívida. `null` para bancos e seguradoras, sem algum dado, com EBITDA zero ou
