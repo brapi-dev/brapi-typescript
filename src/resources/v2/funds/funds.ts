@@ -2234,6 +2234,13 @@ export namespace FundScreenerResponse {
     b3Classification: FundScreenerItem.B3Classification | null;
 
     /**
+     * Setor da empresa por trás do BDR, com os nomes da B3. É uma classificação da
+     * brapi, não oficial, porque a B3 não classifica quase nenhum BDR. Vem `null` em
+     * BDRs de ETF e nos outros ativos.
+     */
+    bdrClassification: FundScreenerItem.BdrClassification | null;
+
+    /**
      * Quantidade de ações (ou de ADRs ou cotas de ETF) que um BDR representa. Em
      * AAPL34, `0.05` indica que 20 BDRs equivalem a 1 ação. Vem `null` nos outros
      * ativos e nos BDRs sem paridade confirmada.
@@ -2330,6 +2337,28 @@ export namespace FundScreenerResponse {
      * empresas sem classificação na B3.
      */
     export interface B3Classification {
+      /**
+       * Setor econômico.
+       */
+      sector: string;
+
+      /**
+       * Segmento.
+       */
+      segment: string;
+
+      /**
+       * Subsetor.
+       */
+      subsector: string;
+    }
+
+    /**
+     * Setor da empresa por trás do BDR, com os nomes da B3. É uma classificação da
+     * brapi, não oficial, porque a B3 não classifica quase nenhum BDR. Vem `null` em
+     * BDRs de ETF e nos outros ativos.
+     */
+    export interface BdrClassification {
       /**
        * Setor econômico.
        */
