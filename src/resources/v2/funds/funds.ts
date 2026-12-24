@@ -2241,6 +2241,12 @@ export namespace FundScreenerResponse {
     bdrRatio: number | null;
 
     /**
+     * O que o BDR representa: `stock` (ações), `reit` (REITs) ou `etf` (ETFs). Vem
+     * `null` nos outros ativos.
+     */
+    bdrType: 'stock' | 'reit' | 'etf' | null;
+
+    /**
      * Moeda.
      */
     currency: 'BRL';
