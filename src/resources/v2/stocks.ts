@@ -294,6 +294,12 @@ export class Stocks extends APIResource {
    * Cada trimestre traz o valor do trimestre isolado, sem somar os trimestres
    * anteriores do ano.
    *
+   * `cleanEbitda` é o EBIT mais a depreciação e a amortização do período, e
+   * `cleanEbit` é igual a `ebit`. Os dois incluem os itens não recorrentes. Para
+   * empresas da CVM, a depreciação e a amortização estão em
+   * `depreciationAndAmortization` da
+   * [DVA](https://brapi.dev/docs/acoes/valor-adicionado).
+   *
    * `financialExpenses` traz as despesas financeiras, com os juros da dívida, e
    * `financialResult` o resultado financeiro líquido. `interestExpense` só vem
    * preenchido para BDRs com demonstrações da SEC.
