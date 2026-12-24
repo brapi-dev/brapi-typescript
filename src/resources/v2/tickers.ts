@@ -214,6 +214,12 @@ export namespace TickerListResponse {
     bdrRatio: number | null;
 
     /**
+     * O que o BDR representa: `stock` (ações), `reit` (REITs) ou `etf` (ETFs). Vem
+     * `null` nos outros ativos.
+     */
+    bdrType: 'stock' | 'reit' | 'etf' | null;
+
+    /**
      * Moeda.
      */
     currency: 'BRL';
@@ -523,6 +529,11 @@ export namespace TickerResolveResponse {
 }
 
 export interface TickerListParams {
+  /**
+   * Tipo do BDR: `stock` (ações), `reit` (REITs) ou `etf` (ETFs). Traz só BDRs.
+   */
+  bdrType?: 'stock' | 'reit' | 'etf';
+
   /**
    * Código ISIN completo. Traz os tickers com esse ISIN, inclusive o fracionário.
    */
