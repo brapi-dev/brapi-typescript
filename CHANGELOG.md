@@ -1,5 +1,58 @@
 # Changelog
 
+## [1.14.0](https://github.com/brapi-dev/brapi-typescript/compare/v1.13.1...v1.14.0) (2026-12-25)
+
+
+### Features
+
+* **api:** add ROIC and EV/EBIT computed from stored indicators ([faf6826](https://github.com/brapi-dev/brapi-typescript/commit/faf6826344e104d0d561c810905e367673532502))
+* **api:** add the Basel ratios of banks to financial data ([1369aa7](https://github.com/brapi-dev/brapi-typescript/commit/1369aa7a3e324527c89638a6519986bf4ff0587d))
+* **api:** add the end date of the 12-month financial data ([4564503](https://github.com/brapi-dev/brapi-typescript/commit/45645032dfcd43306eb10ec7adfe68d008dc97f4))
+* **api:** B3 trading calendar, market status and technical indicators ([c6b017e](https://github.com/brapi-dev/brapi-typescript/commit/c6b017e5c627b91b7c64d9a4fd68b27b4a6ba94b))
+* **api:** classify the companies behind BDRs by sector ([7385de3](https://github.com/brapi-dev/brapi-typescript/commit/7385de3c5c0ed2911c37a57d6088247e98fce76b))
+* **api:** filter news by update time ([4c57c0c](https://github.com/brapi-dev/brapi-typescript/commit/4c57c0c758dfc3bd8bc90e2c044286ee70db5541))
+* **api:** give the conversion ratio of pure ticker changes ([84a088e](https://github.com/brapi-dev/brapi-typescript/commit/84a088efdf26baeb834d163285f1178f63d3231f))
+* **api:** list the IRDM11 and RBRF11 fund mergers in ticker renames ([3185a08](https://github.com/brapi-dev/brapi-typescript/commit/3185a089730d0389a2d1244111dc2e71dc795088))
+* **api:** one-time Pro trial requests for free accounts ([25b19d4](https://github.com/brapi-dev/brapi-typescript/commit/25b19d4c1077848f09812ac4abdcf91c8a9c8bbe))
+* **api:** return the B3 sector classification ([574de47](https://github.com/brapi-dev/brapi-typescript/commit/574de47c290d6f603dcc0d826c43511b2d8a94fe))
+* **api:** return the BDR ratio as a number ([73c2fb8](https://github.com/brapi-dev/brapi-typescript/commit/73c2fb8722eb00986f729dc55501a6b2747d14c4))
+* **api:** return the ISIN in the ticker list and find tickers by ISIN ([4ca1b1b](https://github.com/brapi-dev/brapi-typescript/commit/4ca1b1b0e206b3adb3bd3d585bbfa41a565cee59))
+* **api:** tell if a BDR is of shares, a REIT or an ETF ([0102fcd](https://github.com/brapi-dev/brapi-typescript/commit/0102fcdd9b784be5d980cd757fac010d49e8eb2f))
+* **bulk:** full-history files for yearly Pro and Business ([e982d2d](https://github.com/brapi-dev/brapi-typescript/commit/e982d2da7b5f3dacd1571cd14e7f14f6a5228b0e))
+* **bulk:** list the full-history file endpoints in the API spec ([d69d502](https://github.com/brapi-dev/brapi-typescript/commit/d69d50250b1a4948905fa71d11b1e0d88f6a7150))
+* **cash-flow:** CAPEX from CVM investing line names ([bef8326](https://github.com/brapi-dev/brapi-typescript/commit/bef83266d82029f0f053bcf86aee7a17397a9511))
+* **dividends:** return B3 subscription rights in dividends subscriptions ([f1a2237](https://github.com/brapi-dev/brapi-typescript/commit/f1a223702c91ed2b21b981e86a758e4ccc8748d9))
+* **indexes:** IFIX and B3 index daily history from B3 ([5dea56d](https://github.com/brapi-dev/brapi-typescript/commit/5dea56d3d67e424af89b228d42ed486e9aeb472b))
+* open derivatives of every listed company, from the notes of the annual statements ([b863bfe](https://github.com/brapi-dev/brapi-typescript/commit/b863bfe43282f3d220c37b651aabb155a2172325))
+* **plans:** put the Business plan on sale ([81f6300](https://github.com/brapi-dev/brapi-typescript/commit/81f6300d9b2fd397339c9a9de074eed17ce47a66))
+
+
+### Bug Fixes
+
+* **api:** add the missing fields to the related news example ([b3437e0](https://github.com/brapi-dev/brapi-typescript/commit/b3437e0affde516d9884fa3423443dfc8228a658))
+* **api:** fill the equity split for industrial balance sheets ([b6f22b6](https://github.com/brapi-dev/brapi-typescript/commit/b6f22b640a87181b90a0dd9f55d641699f1182e2))
+* **api:** report price history for delisted tickers in coverage ([297c84f](https://github.com/brapi-dev/brapi-typescript/commit/297c84f0ea3b8a1794f10c5decccca43b832200d))
+* **api:** say what cleanEbit and cleanEbitda hold ([39e8252](https://github.com/brapi-dev/brapi-typescript/commit/39e8252d0acbb0a587edac487665fbbe605a0ab3))
+* **api:** tell a stock without payouts from an unknown ticker ([09f8461](https://github.com/brapi-dev/brapi-typescript/commit/09f84614b272a5cf99cf4f5ceec2e5db1c9cd746))
+* **etl:** drop supplier and loan splits filed as zero under a total ([cdbf260](https://github.com/brapi-dev/brapi-typescript/commit/cdbf260d897e663428f309f5a5b5d213142bae82))
+* **etl:** set the status of closed funds from the CVM fund registry ([91e7f42](https://github.com/brapi-dev/brapi-typescript/commit/91e7f422c0e715763cf2d1d2eec88caf8df75951))
+* type subscription warrants as warrant, not stock ([dabc543](https://github.com/brapi-dev/brapi-typescript/commit/dabc5437392513364ff16e90b94f6a9a6ad8cdd6))
+
+
+### Chores
+
+* **package:** add npm keywords ([#26](https://github.com/brapi-dev/brapi-typescript/issues/26)) ([c203a4b](https://github.com/brapi-dev/brapi-typescript/commit/c203a4b86fe02db96ddfd47557b120662d801352))
+
+
+### Documentation
+
+* **api:** explain the price and yield rules of stock statistics ([dda9ea6](https://github.com/brapi-dev/brapi-typescript/commit/dda9ea6d7491a980867695ec66204982c0f3f03b))
+* **api:** point FII dividends docs to the quote route for splits and subscriptions ([99308d1](https://github.com/brapi-dev/brapi-typescript/commit/99308d111e613e3aed68438196909ed6a64b2188))
+* **api:** replace expired option examples with contracts that return data ([16a13a9](https://github.com/brapi-dev/brapi-typescript/commit/16a13a986f61a7132e1234ca4c02c69d57626684))
+* **api:** say that dividends subscriptions is always empty ([71caa3b](https://github.com/brapi-dev/brapi-typescript/commit/71caa3bc0e2f841c5bdea0c391b2f8cc44569d53))
+* **api:** say that revenue-sources lookThrough covers ETFs ([77f1051](https://github.com/brapi-dev/brapi-typescript/commit/77f10514547e0ccb6cd0e3b189a140e880137d61))
+* **api:** say when the PTAX stops and that updatedAtDate is UTC ([763280e](https://github.com/brapi-dev/brapi-typescript/commit/763280e14aa4eef356e1a9a3972101cb1ff2c6bb))
+
 ## [1.13.1](https://github.com/brapi-dev/brapi-typescript/compare/v1.13.0...v1.13.1) (2026-11-26)
 
 
