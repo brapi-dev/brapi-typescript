@@ -632,6 +632,25 @@ export interface FinancialDataEntry {
   updatedAt: string | null;
 
   /**
+   * Índice de Basileia do conglomerado prudencial do banco, em fração (0.15 = 15%).
+   * Só em `/api/v2/stocks/financial-data` com `mode=current`. `null` para empresas
+   * que não são bancos.
+   */
+  baselRatio?: number | null;
+
+  /**
+   * Fim do trimestre dos índices de capital, em AAAA-MM-DD. Pode ser anterior a
+   * `endDate`. `null` para empresas que não são bancos.
+   */
+  capitalRatiosDate?: string | null;
+
+  /**
+   * Índice de Capital Principal do banco, em fração. `null` para empresas que não
+   * são bancos.
+   */
+  commonEquityTier1Ratio?: number | null;
+
+  /**
    * Fim do último trimestre incluído nos valores de 12 meses, em AAAA-MM-DD. É
    * também a data do balanço usado. Nas séries históricas, é a data de cada período.
    */
@@ -661,6 +680,12 @@ export interface FinancialDataEntry {
    * valores atuais, quando o último balanço tem mais de 16 meses.
    */
   returnOnInvestedCapital?: number | null;
+
+  /**
+   * Índice de Capital Nível I do banco, em fração. `null` para empresas que não são
+   * bancos.
+   */
+  tier1Ratio?: number | null;
 }
 
 export interface QuoteRetrieveResponse {
