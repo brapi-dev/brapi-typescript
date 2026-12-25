@@ -102,6 +102,38 @@ export class Stocks extends APIResource {
   }
 
   /**
+   * Contratos de derivativos que cada empresa tinha em aberto no fim do exercício:
+   * swaps, termos, opções e futuros usados para proteger a empresa de câmbio, juros,
+   * inflação e preço de mercadorias.
+   *
+   * Cada contrato traz o valor nocional, o valor justo em R$, o tipo de risco e a
+   * página do relatório onde está o número.
+   *
+   * Os valores vêm das notas explicativas das demonstrações anuais entregues à CVM,
+   * a partir de 2022. Só aparecem os relatórios em que a soma dos contratos confere
+   * com o balanço ou com o total da própria nota. Os outros ficam com `status` igual
+   * a `under_review`.
+   *
+   * O nível de detalhe é o que a empresa publica: algumas listam cada contrato,
+   * outras só o total por tipo.
+   *
+   * Estes são os derivativos da própria empresa. Para opções e futuros negociados na
+   * B3, use os endpoints de opções e de futuros.
+   *
+   * Plano Pro. PETR4, MGLU3, VALE3 e ITUB4 permitem testes gratuitos, sem token.
+   *
+   * @example
+   * ```ts
+   * const response = await client.v2.stocks.derivatives({
+   *   symbols: 'PETR4',
+   * });
+   * ```
+   */
+  derivatives(query: StockDerivativesParams, options?: RequestOptions): APIPromise<StockDerivativesResponse> {
+    return this._client.get('/api/v2/stocks/derivatives', { query, ...options });
+  }
+
+  /**
    * Proventos de ações brasileiras: dividendos, JCP, bonificações, desdobramentos,
    * grupamentos e direitos de subscrição, com valor por ação, data-com, data ex e
    * data de pagamento.
@@ -779,6 +811,165 @@ export interface StockCashFlowResponse {
    * Tempo de processamento, em milissegundos.
    */
   took: number;
+}
+
+export interface StockDerivativesResponse {
+  /**
+   * Data e hora da requisição em ISO 8601.
+   */
+  requestedAt: string;
+
+  results: Array<StockDerivativesResponse.Result>;
+
+  /**
+   * Tempo de processamento, em milissegundos.
+   */
+  took: number;
+}
+
+export namespace StockDerivativesResponse {
+  export interface Result {
+    changed: boolean;
+
+    data: Result.Data;
+
+    requestedSymbol: string;
+
+    symbol: string;
+  }
+
+  export namespace Result {
+    export interface Data {
+      cnpj: string;
+
+      companyName: string;
+
+      /**
+       * Um item por exercício, do mais recente ao mais antigo.
+       */
+      statements: Array<Data.Statement>;
+    }
+
+    export namespace Data {
+      export interface Statement {
+        derivatives: Array<Statement.Derivative>;
+
+        /**
+         * Data de entrega do relatório.
+         */
+        filedAt: string | null;
+
+        fiscalYear: number;
+
+        /**
+         * Data das posições: o fim do exercício social.
+         */
+        periodEnd: string;
+
+        /**
+         * Relatório completo, no site da CVM.
+         */
+        sourceUrl: string | null;
+
+        /**
+         * `reported`: os contratos estão em `derivatives` e a soma confere com o total do
+         * relatório. `none`: a empresa não tinha derivativos em aberto. `under_review`: os
+         * valores ainda não passaram na conferência e não aparecem.
+         */
+        status: 'reported' | 'none' | 'under_review';
+
+        /**
+         * Soma do valor justo dos contratos, em R$.
+         */
+        totalFairValue: number | null;
+      }
+
+      export namespace Statement {
+        export interface Derivative {
+          /**
+           * Valor justo em R$ no fim do exercício. Positivo: a empresa tem a receber.
+           * Negativo: tem a pagar.
+           */
+          fairValue: number | null;
+
+          /**
+           * Parte ativa do valor justo, em R$, quando informada.
+           */
+          fairValueAsset: number | null;
+
+          /**
+           * Parte passiva do valor justo, em R$, quando informada. Sempre positiva.
+           */
+          fairValueLiability: number | null;
+
+          /**
+           * Designação contábil: `cash_flow` (fluxo de caixa), `fair_value` (valor justo),
+           * `net_investment` (investimento no exterior), `none` (a empresa diz que não
+           * designa) ou `not_stated` (o relatório não informa).
+           */
+          hedge: 'cash_flow' | 'fair_value' | 'net_investment' | 'none' | 'not_stated';
+
+          /**
+           * `swap`, `forward` (termo e NDF), `option`, `future`, `embedded` (derivativo
+           * embutido) ou `other`.
+           */
+          instrument: 'swap' | 'forward' | 'option' | 'future' | 'embedded' | 'other';
+
+          /**
+           * Contrato ou grupo de contratos, como na nota explicativa.
+           */
+          name: string;
+
+          /**
+           * Valor nocional, na unidade de `notionalUnit`. Null quando o relatório não
+           * informa.
+           */
+          notional: number | null;
+
+          /**
+           * Moeda (BRL, USD, EUR...) ou quantidade (`t`, `bbl`, `MWh`, `arroba`, `sc`, `bu`,
+           * `lb`, `oz`, `m3`, `contract`...).
+           */
+          notionalUnit: string | null;
+
+          /**
+           * Página do relatório em PDF.
+           */
+          page: number | null;
+
+          /**
+           * Nocional da ponta passiva de um swap, quando é diferente do nocional da ponta
+           * ativa.
+           */
+          payNotional: number | null;
+
+          payNotionalUnit: string | null;
+
+          /**
+           * Posição comprada (`long`) ou vendida (`short`), quando informada.
+           */
+          position: 'long' | 'short' | null;
+
+          /**
+           * Risco que o contrato cobre: `currency` (câmbio), `interest` (juros),
+           * `inflation`, `commodity`, `equity` (ações), `credit`, `mixed` (mais de um) ou
+           * `other`.
+           */
+          risk: 'currency' | 'interest' | 'inflation' | 'commodity' | 'equity' | 'credit' | 'mixed' | 'other';
+
+          /**
+           * Tabela ou nota de onde vem a linha.
+           */
+          table: string | null;
+
+          /**
+           * Moeda, índice ou mercadoria do contrato.
+           */
+          underlying: string | null;
+        }
+      }
+    }
+  }
 }
 
 export interface StockDividendsResponse {
@@ -2623,6 +2814,23 @@ export interface StockCashFlowParams {
   startDate?: string;
 }
 
+export interface StockDerivativesParams {
+  /**
+   * Tickers separados por vírgula. Máximo de 20.
+   */
+  symbols: string;
+
+  /**
+   * Último exercício social. Padrão: o mais recente disponível.
+   */
+  endYear?: number;
+
+  /**
+   * Primeiro exercício social. Padrão: o mais antigo disponível.
+   */
+  startYear?: number;
+}
+
 export interface StockDividendsParams {
   /**
    * Tickers separados por vírgula. Ex.: PETR4,VALE3. `requestedSymbol` identifica o
@@ -3484,6 +3692,7 @@ export declare namespace Stocks {
     type StockFundamentalsSeries as StockFundamentalsSeries,
     type StockBalanceSheetResponse as StockBalanceSheetResponse,
     type StockCashFlowResponse as StockCashFlowResponse,
+    type StockDerivativesResponse as StockDerivativesResponse,
     type StockDividendsResponse as StockDividendsResponse,
     type StockEarningsCalendarResponse as StockEarningsCalendarResponse,
     type StockFinancialDataResponse as StockFinancialDataResponse,
@@ -3501,6 +3710,7 @@ export declare namespace Stocks {
     type StockValueAddedResponse as StockValueAddedResponse,
     type StockBalanceSheetParams as StockBalanceSheetParams,
     type StockCashFlowParams as StockCashFlowParams,
+    type StockDerivativesParams as StockDerivativesParams,
     type StockDividendsParams as StockDividendsParams,
     type StockEarningsCalendarParams as StockEarningsCalendarParams,
     type StockFinancialDataParams as StockFinancialDataParams,

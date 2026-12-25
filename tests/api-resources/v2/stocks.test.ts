@@ -48,6 +48,25 @@ describe('resource stocks', () => {
     });
   });
 
+  test('derivatives: only required params', async () => {
+    const responsePromise = client.v2.stocks.derivatives({ symbols: 'PETR4' });
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  test('derivatives: required and optional params', async () => {
+    const response = await client.v2.stocks.derivatives({
+      symbols: 'PETR4',
+      endYear: 2025,
+      startYear: 2025,
+    });
+  });
+
   test('dividends: only required params', async () => {
     const responsePromise = client.v2.stocks.dividends({ symbols: 'PETR4,VALE3' });
     const rawResponse = await responsePromise.asResponse();
