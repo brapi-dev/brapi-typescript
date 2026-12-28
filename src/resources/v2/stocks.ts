@@ -19,6 +19,13 @@ export class Stocks extends APIResource {
    * Bancos e seguradoras usam outro plano de contas. Campos que não se aplicam ao
    * setor vêm como `null`.
    *
+   * `loansAndFinancing` e `longTermLoansAndFinancing` são os totais do grupo de
+   * empréstimos e financiamentos e já incluem as debêntures e os arrendamentos
+   * informados nele (`debentures`, `leaseFinancing`, `longTermDebentures` e
+   * `longTermLeaseFinancing`). Para a dívida bruta, some só os dois totais. Alguns
+   * balanços trazem apenas o total, com as partes em 0, ou os arrendamentos em
+   * outras obrigações.
+   *
    * ETFs também têm balanço, a partir do balancete mensal do fundo: um por trimestre
    * e um por fim de exercício do fundo.
    *
