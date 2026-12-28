@@ -612,7 +612,8 @@ export interface FinancialDataEntry {
   totalCashPerShare: number | null;
 
   /**
-   * Dívida total
+   * Dívida bruta: loansAndFinancing + longTermLoansAndFinancing do balanço. Inclui
+   * as debêntures e os arrendamentos que a empresa informa nesse grupo.
    */
   totalDebt: number | null;
 
