@@ -55,7 +55,8 @@ export class Quote extends APIResource {
    * [DVA](https://brapi.dev/docs/acoes/valor-adicionado).
    *
    * O plano define os valores aceitos em `range`, `interval` e `modules`. Um valor
-   * fora do plano retorna erro.
+   * fora do plano retorna erro. Em intervalos intradiários sem `startDate`, a série
+   * começa no primeiro dia que o plano alcança, mesmo com um `range` maior.
    *
    * PETR4, MGLU3, VALE3 e ITUB4 respondem sem token. Se a chamada juntar um deles
    * com outro ticker, ela exige token.
@@ -863,7 +864,7 @@ export namespace QuoteRetrieveResponse {
 
     /**
      * Janela usada na série de preços. Vem como `custom` quando `startDate` é
-     * informado.
+     * informado ou quando o plano corta o início de uma série intradiária.
      */
     usedRange: string | null;
 
