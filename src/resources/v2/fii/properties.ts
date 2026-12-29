@@ -25,9 +25,12 @@ export class Properties extends APIResource {
    * Leia `vacancyRate` junto com `revenueShare`. Um imóvel vago com 2% da receita
    * pesa menos que um com 30%.
    *
-   * `vacancyRate` vem `null` quando o informe se contradiz, como um imóvel 100% vago
-   * que gera receita. `summary.vacancyRate` também vem `null` quando esses imóveis
-   * somam metade ou mais da área.
+   * `vacancyRate` vem `null` quando o informe se contradiz, como metade ou mais dos
+   * imóveis com 80% de vacância ou mais e receita no trimestre. Um imóvel isolado
+   * com 100% fica como o fundo declarou: o inquilino pode ter saído no meio do
+   * trimestre. `summary.vacancyRate` também vem `null` quando esses imóveis somam
+   * metade ou mais da área, ou quando o fundo declarou para um prédio uma área
+   * impossível, como 69 km², que pesa mais que os outros imóveis.
    *
    * Sem `referenceDate`, retorna o trimestre mais recente de cada fundo. O padrão
    * retorna a versão mais recente do informe, e `allVersions=true` retorna todas.
