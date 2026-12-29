@@ -262,6 +262,11 @@ export class Funds extends APIResource {
    * `priceDate` é a data do último fechamento. `asOfDate` é a data do informe com a
    * cota e o patrimônio, que costuma chegar dias depois do pregão.
    *
+   * Um fundo com subclasses tem uma cota para cada uma. Use `subclasses`, que traz o
+   * código da CVM, o nome e a última cota de cada subclasse. Nesses fundos,
+   * `navPerShare` fica na última cota única, com a data em `asOfDate`, ou vem
+   * `null`.
+   *
    * Informe `symbols` ou `cnpjs`. Se você não tem o identificador, use a
    * [lista de fundos](https://brapi.dev/docs/fundos/listagem).
    *
@@ -556,6 +561,13 @@ export namespace FundListResponse {
     fees: Fund.Fees | null;
 
     formattedCnpj: string | null;
+
+    /**
+     * Indica se o fundo tem cota por subclasse. Nesse caso, `navPerShare` e o
+     * patrimônio são do último informe do fundo inteiro, na data de `asOfDate`, ou
+     * `null`. A cota atual de cada subclasse está em `/api/v2/funds/indicators`.
+     */
+    hasSubclasses: boolean;
 
     isin: string | null;
 
@@ -2114,11 +2126,44 @@ export namespace FundIndicatorsResponse {
 
     sharesOutstanding: number | null;
 
+    /**
+     * Última cota de cada subclasse. Vem vazio quando o fundo não tem subclasses.
+     */
+    subclasses: Array<Fund.Subclass>;
+
     symbol: string | null;
 
     totalAssets: number | null;
 
     totalInvestors: number | null;
+  }
+
+  export namespace Fund {
+    export interface Subclass {
+      /**
+       * Data da última cota da subclasse.
+       */
+      asOfDate: string;
+
+      dailyApplications: number | null;
+
+      dailyRedemptions: number | null;
+
+      equity: number | null;
+
+      name: string | null;
+
+      navPerShare: number | null;
+
+      /**
+       * Código da subclasse na CVM (`ID_SUBCLASSE`).
+       */
+      subclassId: string;
+
+      totalAssets: number | null;
+
+      totalInvestors: number | null;
+    }
   }
 }
 
