@@ -58,13 +58,14 @@ export class Funds extends APIResource {
    * presença no catálogo de tickers não garante indicadores de fundos.
    *
    * `updatedAt` informa a atualização do cadastro. `priceDate` informa a data do
-   * preço. Consulte `asOfDate` em `/api/v2/funds/indicators` para a data da cota e
-   * do patrimônio. Os indicadores não têm a mesma frequência das cotações.
+   * preço. `asOfDate` informa a data da cota e do patrimônio. Os indicadores não têm
+   * a mesma frequência das cotações.
    *
    * Use para descobrir o tipo de um fundo, achar um CNPJ ou filtrar fundos por tipo.
    *
    * Busque por `symbols`, `cnpjs` ou `search`. O `search` procura no ticker, no
-   * nome, na razão social, no ISIN e no CNPJ.
+   * nome, na razão social, no ISIN e no CNPJ. Acentos não fazem diferença:
+   * `previdencia` encontra `Previdência`.
    *
    * Os tipos `fiinfra` e `fiagro` equivalem a `fi-infra` e `fi-agro` no catálogo de
    * tickers.
@@ -522,6 +523,11 @@ export namespace FundListResponse {
     administratorName: string | null;
 
     anbimaClassification: string | null;
+
+    /**
+     * Data do informe com a cota e o patrimônio. Pode ser anterior a `priceDate`.
+     */
+    asOfDate: string | null;
 
     assetType: 'fii' | 'fiagro' | 'fiinfra' | 'fif' | 'fidc' | 'fip' | 'etf' | 'other';
 
