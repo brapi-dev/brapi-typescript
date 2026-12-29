@@ -13,7 +13,9 @@ export class Nav extends APIResource {
    * Série do valor patrimonial por cota, com patrimônio, ativos, cotistas,
    * aplicações e resgates. FI e FIF podem ter pontos diários. A cobertura varia por
    * CNPJ. Alguns fundos não têm histórico disponível. FIDC tem pontos mensais por
-   * classe ou série, com a rentabilidade do mês em `monthlyReturn`.
+   * classe ou série, com a rentabilidade do mês em `monthlyReturn`. Um fundo com
+   * subclasses tem uma linha por dia para cada uma, com o código em `subclassId` e o
+   * nome em `classOrSeries`.
    *
    * Use para gráficos de valor da cota, cálculo de rentabilidade e acompanhamento do
    * patrimônio.
@@ -56,6 +58,10 @@ export interface NavHistoryResponse {
 
 export namespace NavHistoryResponse {
   export interface History {
+    /**
+     * Classe ou série do FIDC, ou nome da subclasse do fundo. É `null` quando a cota
+     * vale para o fundo todo.
+     */
     classOrSeries: string | null;
 
     cnpj: string;
@@ -72,7 +78,7 @@ export namespace NavHistoryResponse {
 
     /**
      * Valor da cota na base de cotas dos preços: desdobramentos e grupamentos depois
-     * de `date` já estão aplicados, como em `close`. As linhas por classe de FIDC
+     * de `date` já estão aplicados, como em `close`. As linhas por classe ou subclasse
      * (`classOrSeries`) trazem o valor do informe.
      */
     navPerShare: number | null;
@@ -82,6 +88,12 @@ export namespace NavHistoryResponse {
      * grupamentos posteriores.
      */
     rawNavPerShare: number | null;
+
+    /**
+     * Código da subclasse na CVM (`ID_SUBCLASSE`). Cada subclasse tem uma cota
+     * diferente.
+     */
+    subclassId: string | null;
 
     symbol: string | null;
 
