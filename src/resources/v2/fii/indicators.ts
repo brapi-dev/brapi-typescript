@@ -113,8 +113,17 @@ export namespace IndicatorRetrieveResponse {
 
     cnpj: string | null;
 
+    /**
+     * Rendimentos pagos nos últimos 12 meses, sem amortizações, divididos por `price`.
+     * É uma fração: `0.13` é 13%. Em um fundo que devolve o capital aos cotistas, o
+     * preço cai a cada amortização e o valor pode passar de `1`.
+     */
     dividendYield12m: number | null;
 
+    /**
+     * Rendimentos pagos no último mês, sem amortizações, divididos por `price`. É uma
+     * fração: `0.01` é 1%.
+     */
     dividendYield1m: number | null;
 
     equity: number | null;
@@ -163,8 +172,17 @@ export interface IndicatorHistoryResponse {
 
 export namespace IndicatorHistoryResponse {
   export interface History {
+    /**
+     * Rendimentos pagos nos últimos 12 meses, sem amortizações, divididos por `price`.
+     * É uma fração: `0.13` é 13%. Em um fundo que devolve o capital aos cotistas, o
+     * preço cai a cada amortização e o valor pode passar de `1`.
+     */
     dividendYield12m: number | null;
 
+    /**
+     * Rendimentos pagos no último mês, sem amortizações, divididos por `price`. É uma
+     * fração: `0.01` é 1%.
+     */
     dividendYield1m: number | null;
 
     equity: number | null;
