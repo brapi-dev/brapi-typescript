@@ -280,6 +280,11 @@ export namespace FiiListResponse {
 
     cnpj: string | null;
 
+    /**
+     * Rendimentos pagos nos últimos 12 meses, sem amortizações, divididos por `price`.
+     * É uma fração: `0.13` é 13%. Em um fundo que devolve o capital aos cotistas, o
+     * preço cai a cada amortização e o valor pode passar de `1`.
+     */
     dividendYield12m: number | null;
 
     mandate: string | null;
