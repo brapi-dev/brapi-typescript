@@ -111,6 +111,15 @@ export class Tickers extends APIResource {
    * renome conhecido e `unknown` quando o ticker não está na lista de tickers da
    * brapi.
    *
+   * Quando `status` é `unknown`, `reason` informa o motivo:
+   *
+   * - `delisted`: o ticker já teve negociação e saiu da bolsa. `lastTradeDate` traz
+   *   o último dia negociado.
+   * - `no_recent_trades`: o ticker continua listado na bolsa, mas está sem
+   *   negociação recente.
+   * - `not_found`: não encontramos o ticker no mercado à vista nem no histórico de
+   *   preços.
+   *
    * Conversões de ações e incorporações de fundos também retornam `renamed`. Nelas,
    * use o ticker original para consultar o histórico. `conversionRatio` informa a
    * quantidade de ações ou cotas novas para cada antiga, e é 1 quando só o código
@@ -560,6 +569,20 @@ export namespace TickerResolveResponse {
      * mudou. Ausente quando a proporção não foi confirmada.
      */
     conversionRatio?: number;
+
+    /**
+     * Último dia com negociação, no formato YYYY-MM-DD. Presente só quando `status` é
+     * `unknown`. Nulo quando não há histórico de preços.
+     */
+    lastTradeDate?: string | null;
+
+    /**
+     * Motivo do `unknown`. `delisted` quando o ticker já teve negociação e saiu da
+     * bolsa. `no_recent_trades` quando continua listado, mas sem negociação recente.
+     * `not_found` quando não está no mercado à vista nem no histórico de preços.
+     * Presente só quando `status` é `unknown`. Nulo quando não foi possível verificar.
+     */
+    reason?: 'delisted' | 'no_recent_trades' | 'not_found' | null;
   }
 }
 
