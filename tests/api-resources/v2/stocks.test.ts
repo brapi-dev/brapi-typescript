@@ -22,6 +22,7 @@ describe('resource stocks', () => {
   test('balanceSheet: required and optional params', async () => {
     const response = await client.v2.stocks.balanceSheet({
       symbols: 'PETR4,VALE3',
+      consolidationType: 'individual',
       endDate: '2024-12-31',
       period: 'annual',
       startDate: '2024-01-01',
@@ -42,6 +43,7 @@ describe('resource stocks', () => {
   test('cashFlow: required and optional params', async () => {
     const response = await client.v2.stocks.cashFlow({
       symbols: 'PETR4,VALE3',
+      consolidationType: 'individual',
       endDate: '2024-12-31',
       period: 'annual',
       startDate: '2024-01-01',
@@ -179,6 +181,7 @@ describe('resource stocks', () => {
   test('incomeStatement: required and optional params', async () => {
     const response = await client.v2.stocks.incomeStatement({
       symbols: 'PETR4,VALE3',
+      consolidationType: 'individual',
       endDate: '2024-12-31',
       period: 'annual',
       startDate: '2024-01-01',
@@ -458,6 +461,7 @@ describe('resource stocks', () => {
   test('valueAdded: required and optional params', async () => {
     const response = await client.v2.stocks.valueAdded({
       symbols: 'PETR4,VALE3',
+      consolidationType: 'individual',
       endDate: '2024-12-31',
       period: 'annual',
       startDate: '2024-01-01',
