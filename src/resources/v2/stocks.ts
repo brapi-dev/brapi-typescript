@@ -31,8 +31,10 @@ export class Stocks extends APIResource {
    *
    * `consolidationType` informa a base de cada período: `consolidated` para o
    * demonstrativo consolidado ou `individual` para o demonstrativo só da
-   * controladora. Empresas sem controladas entregam só o individual. Cada período
-   * usa o consolidado quando ele existe.
+   * controladora. Empresas sem controladas entregam só o individual. A base pode
+   * mudar de um ano para outro. Para comparar anos na mesma base, use o parâmetro
+   * `consolidationType`; períodos sem essa base não aparecem. Cada período usa o
+   * consolidado quando ele existe.
    *
    * `filingDate` é o dia em que a empresa entregou pela primeira vez as
    * demonstrações do período à CVM (ou à SEC, para BDRs). Use essa data, e não
@@ -84,7 +86,9 @@ export class Stocks extends APIResource {
    *
    * `consolidationType` informa a base de cada período: `consolidated` para o
    * demonstrativo consolidado ou `individual` para o demonstrativo só da
-   * controladora. Empresas sem controladas entregam só o individual.
+   * controladora. Empresas sem controladas entregam só o individual. A base pode
+   * mudar de um ano para outro. Para comparar anos na mesma base, use o parâmetro
+   * `consolidationType`; períodos sem essa base não aparecem.
    *
    * Os trimestres usam a mesma base, consolidada ou individual, do relatório anual
    * do mesmo ano. Sem relatório anual, a base é a que tem o trimestre mais recente.
@@ -364,7 +368,9 @@ export class Stocks extends APIResource {
    *
    * `consolidationType` informa a base de cada período: `consolidated` para o
    * demonstrativo consolidado ou `individual` para o demonstrativo só da
-   * controladora. Empresas sem controladas entregam só o individual.
+   * controladora. Empresas sem controladas entregam só o individual. A base pode
+   * mudar de um ano para outro. Para comparar anos na mesma base, use o parâmetro
+   * `consolidationType`; períodos sem essa base não aparecem.
    *
    * Os trimestres usam a mesma base, consolidada ou individual, do relatório anual
    * do mesmo ano. Sem relatório anual, a base é a que tem o trimestre mais recente.
@@ -761,7 +767,9 @@ export class Stocks extends APIResource {
    *
    * `consolidationType` informa a base de cada período: `consolidated` para o
    * demonstrativo consolidado ou `individual` para o demonstrativo só da
-   * controladora. Empresas sem controladas entregam só o individual.
+   * controladora. Empresas sem controladas entregam só o individual. A base pode
+   * mudar de um ano para outro. Para comparar anos na mesma base, use o parâmetro
+   * `consolidationType`; períodos sem essa base não aparecem.
    *
    * Os trimestres usam a mesma base, consolidada ou individual, do relatório anual
    * do mesmo ano. Sem relatório anual, a base é a que tem o trimestre mais recente.
@@ -2791,6 +2799,13 @@ export interface StockBalanceSheetParams {
   symbols: string;
 
   /**
+   * Traz só os períodos desta base. Sem ele, cada período usa o consolidado quando
+   * ele existe. Use `individual` para comparar anos na mesma base: toda empresa da
+   * CVM entrega o individual.
+   */
+  consolidationType?: 'consolidated' | 'individual';
+
+  /**
    * Data final no formato YYYY-MM-DD. Filtra pela data de encerramento do período.
    */
   endDate?: string;
@@ -2812,6 +2827,13 @@ export interface StockCashFlowParams {
    * ticker enviado e `symbol` identifica os dados retornados.
    */
   symbols: string;
+
+  /**
+   * Traz só os períodos desta base. Sem ele, cada período usa o consolidado quando
+   * ele existe. Use `individual` para comparar anos na mesma base: toda empresa da
+   * CVM entrega o individual.
+   */
+  consolidationType?: 'consolidated' | 'individual';
 
   /**
    * Data final no formato YYYY-MM-DD. Filtra pela data de encerramento do período.
@@ -3016,6 +3038,13 @@ export interface StockIncomeStatementParams {
    * ticker enviado e `symbol` identifica os dados retornados.
    */
   symbols: string;
+
+  /**
+   * Traz só os períodos desta base. Sem ele, cada período usa o consolidado quando
+   * ele existe. Use `individual` para comparar anos na mesma base: toda empresa da
+   * CVM entrega o individual.
+   */
+  consolidationType?: 'consolidated' | 'individual';
 
   /**
    * Data final no formato YYYY-MM-DD. Filtra pela data de encerramento do período.
@@ -3685,6 +3714,13 @@ export interface StockValueAddedParams {
    * ticker enviado e `symbol` identifica os dados retornados.
    */
   symbols: string;
+
+  /**
+   * Traz só os períodos desta base. Sem ele, cada período usa o consolidado quando
+   * ele existe. Use `individual` para comparar anos na mesma base: toda empresa da
+   * CVM entrega o individual.
+   */
+  consolidationType?: 'consolidated' | 'individual';
 
   /**
    * Data final no formato YYYY-MM-DD. Filtra pela data de encerramento do período.
